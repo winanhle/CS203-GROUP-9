@@ -1,0 +1,52 @@
+\next{MEASUREMENT CROSSOVER}{6 \quad Reuse can help one solver and hurt another}
+\subt{Development observations}
+All three solvers followed their predicted sign in SR. At the output, CM4IR favored reuse, whereas PnP-CM and DPIR-4 favored a fresh final measurement. Each sign also held on blur, where the unit-projector proof does not apply. The tiny PnP-CM contrast on SR illustrates why direction alone is a poor measure of practical importance.
+\input{dev}
+\capn{\textbf{Table 2.} Nine development images. All $C$ columns give MSE differences in units of $10^{-6}$. The last column replaces the physical crossover with equal displacements at calls three and four. The other estimates use two physical measurement draws from the simulator.}
+
+\subt{A fixed test on 32 unused images}
+The CM4IR SR diagonal averaged 27.783 dB and the crossed cells 24.653 dB. The mean difference of \mainD{} dB was positive on \numPos{} of 32 images. Leaving out one image at a time gave mean differences from \dRange{} dB. Both primary criteria passed. Exchanging the measured portion of the feedback reversed the sign on every image. The ordinary PnP-CM contrast averaged only \pnpD{} dB in this setting.
+\input{test}
+\capn{\textbf{Table 3.} Confirmation means with image bootstrap intervals. All MSE contrasts are scaled by $10^6$. The \emph{exchanged} row changes only the measured feedback pairing of CM4IR. The final two rows are controlled perturbations, with the same signs on the diagonal and opposite signs off it. Adjusted secondary intervals appear in the appendix.}
+
+\subt{Equalizing the direct displacements}
+The ordinary lifts differ sharply between solvers. When we fixed both injected vectors at the same RMS and spectrum, the two CM-based methods still had opposite signs. In SR the image-averaged secant slopes for CM4IR ranged from 0.152 to 0.300, below the threshold of one in (5). The PnP-CM slopes ranged from 0.889 to 0.969. Its broadband result uses the full operator in (4). These controls remove a direct amplitude explanation for the sign pattern. Different operating points, conditioning and state dynamics remain.
+
+\next{EXCHANGE AND DECODING}{7 \quad Does the final network preserve the mechanism?}
+\begin{center}
+\includegraphics[width=.99\linewidth]{paired.pdf}
+\end{center}
+\capn{\textbf{Figure 2.} Individual SR contrasts at $\sigma=0.050$, ordered by the unmodified CM4IR contrast. The left panel joins both outcomes of the same image. The right panel uses the same order on a separate vertical scale.}
+
+\subt{Measured feedback is sufficient to reverse the preference}
+In CM4IR, a trajectory built from $y_a$ can carry an estimate that is anticorrelated with $e_a$. Reusing $y_a$ retains this pairing. Switching to $y_b$ breaks it. Exchanging just the two measured feedback components moves the cancellation to the crossed cells. It leaves the network weights, internal draws and the null part of each history fixed. This intervention requires both trajectories.
+
+The two mean decoded contrasts were $-1700.8$ and $+1737.4$ in units of $10^{-6}$ MSE. The mean absolute value of their per-image sum was 37.8 in the same units. Thus the residual interaction between the null path and final read in Section 3.3 was small relative to the measured-path effect here. This comparison is descriptive. It does not establish global separability.
+\input{scores}
+\capn{\textbf{Table 4.} Confirmation endpoints. Odd and even denote the first and second terms of (2) in $10^{-6}$ MSE. SSIM favors positive differences. VGG LPIPS [10] and RMSE against the clean measurement (in $10^{-3}$) favor negative differences. The last column counts images with a negative mean output MSE contrast.}
+
+\subt{A linear output approximation misses part of the effect}
+The interaction with mean error accounts for about 35\% of the CM4IR SR contrast and 57\% on blur, using ratios of signed means. Retaining only the odd term would substantially understate both. The even term can include clipping along with neural nonlinearities. Appendix B derives the exact range of the contrast over a ball of possible reference images.
+
+\next{STRESS TESTS}{8 \quad A limit on quantitative prediction}
+\subt{Changing correlation without changing marginal noise}
+On six further development images at $\sigma=0.025$ we used the two sensor fields to synthesize the paired rotations of Section 4.2. No optimization used their outputs. In every case the absolute pre-decoder midpoint error was below $6\times10^{-11}$ in unscaled MSE. We tested whether the absolute error of the mean after decoding remained below 10\% of the absolute mean endpoint difference.
+\input{stress}
+\capn{\textbf{Table 5.} Final reconstruction MSE times $10^6$. The midpoint error equals $R(1/2)-[R(0)+R(1)]/2$. Relative errors use unrounded endpoints. The zero-correlation estimate averages both signs.}
+
+CM4IR failed that tolerance in all six images and in aggregate. At half correlation its mean MSE was about 40 units lower than the chord predicted. PnP-CM met the tolerance for all six, although its endpoint difference was small. A sign that transfers reliably need not come with a linearly predictable magnitude.
+
+\subt{Varying the last update with the prefix fixed}
+We changed only the final scalar, with all earlier states fixed. The original signs survived for the tested settings. Removing the entire inherited term in the last CM4IR update reduced the absolute mean contrast to 1.06\% of its original magnitude and changed its sign. Unlike the exchange test, this removal also moves the center of the inputs.
+\input{vary}
+\capn{\textbf{Table 6.} Output $\Cout$ in $10^{-6}$ MSE using the ordinary crossing. CM4IR gains are 0.8, 1 and 1.2. PnP-CM multiplies its selected final penalty by 0.5, 1 and 2. Earlier penalties use the selected schedule throughout.}
+
+\subt{A separate check on gain dependence}
+For a fixed prefix, (3) implies $\Cin(g)/g$ is affine in $g>0$. With SR unit projection the exact expression is
+\[
+ \Cin(g)=4g\left((1-g)\ip{d}{B_0\delta}
+                   +\kappa\ip{d-v}{B_0\delta}\right).
+\]
+As a post hoc arithmetic test, we extrapolated $\Cin(1.2)$ from the values at 0.8 and 1. The maximum absolute discrepancy was below $9\times10^{-11}$. Applying the same extrapolation after decoding underestimated the magnitude of the negative contrast by 30 to 174 units of $10^{-6}$ MSE across images. This independently illustrates the limit of the input model, using the same six images.
+
+\note{\textbf{Consequence.} Optimizing a data-step formula alone is insufficient evidence for a change to the restoration policy. A proposed controller would have to predict the decoded loss at finite changes without access to the clean target or a second exposure.}

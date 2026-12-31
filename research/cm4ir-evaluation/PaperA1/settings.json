@@ -1,0 +1,37 @@
+{
+  "sizes": {
+    "bed": 16,
+    "cat": 16,
+    "face": 32
+  },
+  "take": [
+    1,
+    2,
+    3
+  ],
+  "modes": {
+    "loop": "loop",
+    "pre": "pre"
+  },
+  "post": 0.65,
+  "primary": "loop",
+  "against": "native",
+  "B": 20000,
+  "seed": 300172,
+  "margin_psnr": 0.1,
+  "margin_lpips": 0.003,
+  "lock_files": [
+    "bridge.py",
+    "cache_test.py",
+    "core.py",
+    "correct.py",
+    "evaluate.py",
+    "panel.py",
+    "pilot.py",
+    "preflight.py",
+    "replay.py",
+    "solver.py",
+    "trial.py",
+    "select_dev.py"
+  ]
+}

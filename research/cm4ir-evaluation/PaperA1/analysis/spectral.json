@@ -1,0 +1,102 @@
+{
+ "0.025": {
+  "q_min": 0.20000000000000037,
+  "q_max": 0.411644042031725,
+  "rows": [
+   {
+    "call": 1,
+    "tau": 0.8988846305537604,
+    "active": 0.0,
+    "min_gain": 1.0,
+    "max_gain": 1.0,
+    "history_bound": 0.0,
+    "direct_variance_ratio": 1.0,
+    "scalar_gain": 1.0,
+    "scalar_relative_max_noise": 0.4579498058367407
+   },
+   {
+    "call": 2,
+    "tau": 0.8207247311844633,
+    "active": 0.0,
+    "min_gain": 1.0,
+    "max_gain": 1.0,
+    "history_bound": 0.0,
+    "direct_variance_ratio": 1.0,
+    "scalar_gain": 1.0,
+    "scalar_relative_max_noise": 0.5015616398419525
+   },
+   {
+    "call": 3,
+    "tau": 0.6671592339481456,
+    "active": 0.0,
+    "min_gain": 1.0,
+    "max_gain": 1.0,
+    "history_bound": 0.0,
+    "direct_variance_ratio": 1.0,
+    "scalar_gain": 1.0,
+    "scalar_relative_max_noise": 0.6170101845037488
+   },
+   {
+    "call": 4,
+    "tau": 0.23805976949470048,
+    "active": 0.568359375,
+    "min_gain": 0.5783146242557629,
+    "max_gain": 1.0,
+    "history_bound": 0.42168537574423715,
+    "direct_variance_ratio": 0.7664438944490711,
+    "scalar_gain": 0.9304665483395924,
+    "scalar_relative_max_noise": 1.6089279248938524
+   }
+  ]
+ },
+ "0.05": {
+  "q_min": 0.40000000000000074,
+  "q_max": 0.82328808406345,
+  "rows": [
+   {
+    "call": 1,
+    "tau": 0.6937118815784615,
+    "active": 0.056640625,
+    "min_gain": 0.8426113471174664,
+    "max_gain": 1.0,
+    "history_bound": 0.15738865288253356,
+    "direct_variance_ratio": 0.982820741699581,
+    "scalar_gain": 1.0,
+    "scalar_relative_max_noise": 1.1867867711738664
+   },
+   {
+    "call": 2,
+    "tau": 0.6143967851248535,
+    "active": 0.12890625,
+    "min_gain": 0.7462719271878865,
+    "max_gain": 1.0,
+    "history_bound": 0.2537280728121135,
+    "direct_variance_ratio": 0.9490459630092595,
+    "scalar_gain": 1.0,
+    "scalar_relative_max_noise": 1.3399941275671665
+   },
+   {
+    "call": 3,
+    "tau": 0.5029712630818053,
+    "active": 0.479736328125,
+    "min_gain": 0.6109298468153728,
+    "max_gain": 1.0,
+    "history_bound": 0.38907015318462723,
+    "direct_variance_ratio": 0.8171659950679242,
+    "scalar_gain": 0.9829420906923769,
+    "scalar_relative_max_noise": 1.6089279248938524
+   },
+   {
+    "call": 4,
+    "tau": 0.3218324250030253,
+    "active": 1.0,
+    "min_gain": 0.3909110689596984,
+    "max_gain": 0.8045810625075617,
+    "history_bound": 0.6090889310403016,
+    "direct_variance_ratio": 0.38236278531383444,
+    "scalar_gain": 0.6289477349993652,
+    "scalar_relative_max_noise": 1.6089279248938522
+   }
+  ]
+ }
+}

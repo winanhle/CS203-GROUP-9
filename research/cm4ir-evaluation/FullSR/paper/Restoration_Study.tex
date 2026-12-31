@@ -1,0 +1,27 @@
+\documentclass[runningheads]{llncs}
+\input{shared}
+\newif\iflongstudy\longstudytrue
+\begin{document}
+\title{Where Do the Gains in Few-Step\\Super-Resolution Come From?}
+\titlerunning{Feedback and Detail in Few-Step Super-Resolution}
+\groupauthors
+\maketitle
+\begin{abstract}
+When a restored image has a higher peak signal-to-noise ratio, has the model recovered more of the missing detail? We examine this question for noisy fourfold super-resolution. We isolate the interaction between an earlier measurement and the final data update. This motivates a four-call procedure that carries signed feedback through the null space of the sensor and corrects the measured component using a low-resolution denoiser. In a separate 32-image probe, this change attenuates and reverses the measured interaction. On 300 LSUN Cat and 300 LSUN Bedroom images at two noise levels, the procedure gains 0.073 dB over CM4IR with its published offsets. Measured error falls, yet null-space error rises in every domain and noise condition. We derive a scalar risk model for adjusting the predicted detail and fit it on 64 earlier images. On 434 additional images, the calibrated procedure gains 0.119 dB over unmodified CM4IR and 0.087 dB when both methods receive calibration. A constant for each domain and noise level accounts for most of the incremental benefit. At higher noise on bedrooms, the calibrated comparator retains a PSNR advantage. These results distinguish improvements in measurement fidelity, detail estimation and perceptual distance under a fixed observation model.
+\keywords{Inverse problems \and Consistency models \and Super-resolution}
+\end{abstract}
+\section{Introduction}
+Consider a photograph of a cat taken from far away. One can improve the location of an ear without recovering a single strand of fur. A similar ambiguity occurs in benchmarks. Moving a reconstruction closer to its downsampled reference can raise its score even when the detail erased by downsampling becomes less accurate.
+
+We study this ambiguity in a setting where the forward map is known and the number of network calls is small. Both choices matter. The map supplies a precise meaning for missing detail. A short trajectory lets us intervene on a particular update while holding its history fixed.
+\pg
+\input{motivation}
+\input{method}
+\input{experiments}
+\input{appendix}
+\pg
+\begingroup
+\let\small\footnotesize
+\input{references}
+\endgroup
+\end{document}

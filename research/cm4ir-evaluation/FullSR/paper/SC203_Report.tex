@@ -1,0 +1,168 @@
+\documentclass[runningheads]{llncs}
+\input{shared}
+\newif\iflongstudy\longstudyfalse
+\begin{document}
+\title{Where Does Feedback Help in Four-Step\\Image Super-Resolution?}
+\titlerunning{Feedback in Four-Step Image Super-Resolution}
+\groupauthors
+\maketitle
+\begin{abstract}
+Image super-resolution reconstructs a large image from a small observation. When a restoration model uses the same noisy observation several times, an early error can affect later predictions. We study where this feedback helps in four-step restoration. Our method separates the part of an image that affects the observation from the part that downsampling removes. It retains feedback in the second part, limits the direct contribution of noise in the first, and uses one low-resolution denoising step to refine the final estimate. We evaluate the method on all 300 Cat and 300 Bedroom images in two LSUN validation sets at two noise levels. Compared with CM4IR using its published time offsets, our method improves average PSNR by 0.073 dB and reduces LPIPS by 0.0123. The improvement depends on the image and the noise level. On bedrooms at higher noise, PSNR decreases by 0.054 dB. An error decomposition explains how better agreement with the measured image can coexist with less accurate fine detail.
+\keywords{Image restoration \and Super-resolution \and Consistency models}
+\end{abstract}
+\section{Introduction}
+\subsection{Problem Statement}
+\textit{Definition.} Given one noisy $64\times64$ color image, we estimate the $256\times256$ image from which it was obtained. Each side is enlarged by a factor of four. Figure~\ref{fig:intro} summarizes the input and output.
+\Fig{intro}{Input and output for fourfold super-resolution. The public edition uses numerical evidence and diagrams throughout to keep example images local.}
+\pg
+\noindent\textit{Applications and challenges.} Enlarging a photograph can make a face, a piece of furniture or a line of text easier to inspect. A model may recover the outline of a cat while missing the individual hairs visible in the reference. Many different patterns of hair would give the same small image. Noise makes even the outline uncertain.
+
+\textit{Research scope.} We consider a known bicubic downsampling operator and two known noise levels. We ask whether changing the feedback between successive predictions improves restoration with four network calls. We also check which part of the reconstruction accounts for any gain.
+\subsection{Literature Review}
+\textit{Learning from image pairs.} SRCNN learns a mapping from small images to large ones~\cite{srcnn}. SRGAN uses an adversarial loss to produce realistic texture~\cite{srgan}. Both are efficient at test time. Their performance depends on how well the training degradations represent the observation, and a plausible texture can differ from the original one~\cite{blau}.
+
+\textit{Using a pretrained image prior.} DDRM treats singular directions according to their noise levels~\cite{ddrm}. DDNM separates the information fixed by a linear measurement from the information left to the prior~\cite{ddnm}. Both methods can use a known operator at inference. With few predictions, the choice of which information to pass between them becomes particularly important.
+\subsection{Contributions}
+A noisy observation is often the most reliable guide to an object's location. Repeatedly adding its error can also hide detail. We investigate this tension in three steps.
+\begin{itemize}
+\item We separate the feedback according to its effect on the observation.
+\item We derive a bound on the noise entering through the direct update.
+\item We compare the resulting method with CM4IR on two complete validation sets and examine the cases where it loses accuracy.
+\end{itemize}
+\section{Related Work}
+\textit{Consistency models.} A consistency model (CM) maps a noisy state toward a clean image~\cite{song}. CM4IR combines this prediction with backprojection and signed feedback~\cite{cm}. PnP-CM instead integrates the prior into an optimization algorithm with a separate data step~\cite{pnp}.
+
+\textit{Image denoising.} DPIR uses a denoiser at successive noise levels~\cite{dpir}. We use its color DRUNet once on the small observation to obtain a target for the last correction.
+\pg
+\section{Approach}
+\subsection{What Can the Observation Tell Us?}
+We represent the original RGB image by a vector $\xt$ with entries in $[-1,1]$. The measurement is
+\begin{equation}
+ y=A\xt+2\sigma\varepsilon,\qquad \varepsilon\sim\mathcal N(0,I).
+\end{equation}
+The factor two converts the noise standard deviation from the usual $[0,1]$ intensity range. We retain values outside the nominal range in the observation. Clipping these values would change the noise model.
+
+The operator $A$ has 12,288 rows and 196,608 columns. Each row describes how a small region of the original image contributes to one measured color value. For this operator the rows are linearly independent. Let $A^\dagger$ denote its Moore--Penrose inverse and define
+\begin{equation}
+ P=A^\dagger A,\qquad Q=I-P.
+\end{equation}
+The vector $Px$ describes the part of $x$ that a perfect observation determines. Changing $Qx$ leaves the observation unchanged because $AQ=0$. For example, a small change of texture can fall in this second part if its weighted contributions cancel at every sampled location. The two parts are orthogonal.
+
+\Fig{scheme}{A1 uses three high-resolution predictions and one low-resolution denoising call. The middle update is applied before each of the last two predictions. The denoised target enters only at the end.}
+\noindent Figure~\ref{fig:scheme} shows how we use these two parts. At each update, the model can carry its previous prediction forward in the unmeasured part. In the measured part, we decide how closely to follow the same observation. The two decisions can therefore be studied separately.
+\pg
+\subsection{Updating a Prediction}
+Let $A=USV^\top$ be the thin singular value decomposition and let $s_i$ be the diagonal entries of $S$. In measured coordinates, the reading and its noise standard deviation are
+\begin{equation}
+ m=S^{-1}U^\top y,\qquad q_i=\frac{2\sigma}{s_i}.
+\end{equation}
+Dividing by a small singular value amplifies measurement noise. At $\sigma=0.050$, the resulting standard deviations range from 0.400 to 0.823. Using the same weight for all coordinates would ignore this difference.
+
+We keep times $t_2,t_3,t_4$ from the four-step CM4IR schedule. Let $f$ be the pretrained model and $\xi_j$ independent standard Gaussian fields. The first input and prediction are
+\begin{equation}
+ u_2=Vm+t_2Q\xi_2,\qquad x_2=f(u_2,t_2).
+\end{equation}
+Thus the measured part initially comes entirely from the reading. The random field fills the directions that the observation cannot determine.
+
+For $j=3,4$, we form the same signed difference as CM4IR. With $\eta=0.1$, the provisional state is
+\begin{equation}
+ h_j=x_{j-1}+\sqrt{1-\eta^2}\frac{t_j}{t_{j-1}}(x_{j-1}-u_{j-1})+\eta t_j\xi_j.
+\end{equation}
+In CM4IR, adding $A^\dagger(y-Ax_{j-1})$ to this state retains the measured part of the signed difference. We keep $Qh_j$ and recompute the other part. For $a=V^\top x_{j-1}$, set
+\begin{align}
+ G_j&=\diag\bigl(\min\{1,t_j/q_i\}\bigr),\\
+ u_j&=Qh_j+V\bigl[a+G_j(m-a)\bigr],\quad x_j=f(u_j,t_j).
+\end{align}
+If $q_i\le t_j$, the reading replaces the previous coordinate. Otherwise the update uses a fraction of their difference. At the final step, the fraction can be as low as 0.578 at the lower noise level and 0.391 at the higher one.
+
+\lead{Meaning of the bound} If we hold the incoming prediction fixed, the standard deviation of the injected measurement noise in direction $i$ is $g_iq_i\le t_j$. The choice above is the largest weight in $[0,1]$ satisfying that condition. The prediction itself already depends on $y$, so this calculation cannot bound all the noise in $u_j$. The initialization also uses the full reading.
+\pg
+\subsection{Correcting the Measured Part}
+The last prediction $x_4$ already contains the detail produced by the consistency model. To refine the part seen by the sensor, we denoise the small observation once. We give DRUNet the unit-scale image and a constant channel containing $\sigma$. After converting the output back to signed intensities, we obtain
+\begin{equation}
+ z=2D\bigl((y+1)/2,\sigma\bigr)-1.
+\end{equation}
+We move the prediction toward this target with a fixed weight $b=0.65$. The result is
+\begin{equation}
+ c=x_4+bA^\dagger(z-Ax_4),\qquad \hat x=\clip_{[-1,1]}(c).
+\end{equation}
+Because $AA^\dagger=I$, the downsampled image before clipping satisfies $Ac=(1-b)Ax_4+bz$. The difference from $z$ is now 35\% of its initial value. Meanwhile, $Qc=Qx_4$ because every column of $A^\dagger$ is in the measured subspace. These identities describe exactly what the denoiser can change before clipping.
+
+\subsection{When Does the Correction Help?}
+A denoised target may also lose texture. Moving toward it helps only if the direction is useful. Put $e=x_4-\xt$ and $d=A^\dagger(z-Ax_4)$. Expanding the squared distance to the reference gives
+\begin{equation}
+ \nn{c-\xt}^2-\nn{e}^2=2b\ip{Pe}{d}+b^2\nn{d}^2 .
+\end{equation}
+Only $Pe$ appears in the first term because $d=Pd$. For a nonzero $d$, a positive step improves the error before clipping exactly when
+\begin{equation}
+ 0<b<\frac{-2\ip{Pe}{d}}{\nn{d}^2}.
+\end{equation}
+The interval is empty when the correction points away from the reference. Since the reference lies in the image box, clipping can only reduce its distance from $c$. The condition is therefore sufficient for improvement after clipping. The reference is needed to check it, so we use this calculation only for analysis.
+
+\lead{Checking the mechanism} For the final image we split its unit-scale error $r=(\hat x-\xt)/2$ into $Pr$ and $Qr$. Their squared lengths add to $\nn r^2$. Reporting both prevents a reduction in measured error from being mistaken for recovery of missing detail. We recompute the split after clipping, which can change both components.
+\pg
+\section{Experiments}
+\subsection{Datasets}
+We use the LSUN Cat and Bedroom validation images~\cite{lsun} distributed for CM4IR~\cite{cm}. Each set contains 300 RGB images. We take a $256\times256$ center crop, apply the same separable bicubic operator with stride four and reflected boundaries, and add Gaussian noise with $\sigma=0.025$ or $0.050$. The 600 RGB hashes are distinct. Cats provide fine fur and curved outlines. Bedrooms include straight edges, repeated patterns and smooth surfaces.
+
+No network was trained on these images in this study. We report the complete sets for coverage. Earlier experiments used 80 images per domain and six further bedrooms for development. Excluding them leaves 220 cats and 214 bedrooms for a separate comparison. The earlier 64-image panel used for the matched ablation is disjoint from these 434 images. We make no assumption about overlap with model pretraining.
+\subsection{Evaluation Protocol}
+We evaluate the full RGB image without cropping the border. Higher peak signal-to-noise ratio (PSNR) and structural similarity (SSIM)~\cite{ssim} indicate better agreement with the reference. Lower VGG-LPIPS~\cite{lpips} indicates a smaller distance in learned features. PSNR uses the mean squared error of each image on the unit scale. SSIM uses an $11\times11$ Gaussian window with standard deviation 1.5.
+
+We use the same observation and the same random fields at corresponding times in each comparison. We average paired differences across the two noise levels for each image, average within each domain, then give the two domains equal weight. For 95\% intervals, we resample images within each domain 20,000 times and retain both noise levels together.
+\subsection{Experimental Settings}
+We use Python 3.12.10, PyTorch 2.14.1, CUDA 13.0 and an RTX 4050 Laptop GPU. The batch size is one. The pretrained models run in evaluation mode. We use no training augmentation, optimizer or fine-tuning. A1 uses the corresponding Cat or Bedroom consistency model and a fixed color DRUNet.
+
+CM4IR uses four calls and the time offsets in its supplementary Table 5. A1 uses zero offsets and the last three times of the same schedule. For the two noise levels, $(i_N,\gamma)$ is $(400,0.7)$ or $(250,0.2)$. Additional controls use bicubic interpolation, low-resolution DRUNet followed by interpolation, and a four-iteration adaptation of DPIR. Four calls can represent different computational costs.
+\pg
+\Tab{full}{Complete LSUN sets. Each row compares 300 images at one noise level. Higher PSNR and lower LPIPS are better. Bold and underline indicate first and second place within each pair.}{
+\begin{tabular}{llrrrr}
+\toprule
+& &\multicolumn{2}{c}{PSNR (dB) $\uparrow$}&\multicolumn{2}{c}{LPIPS $\downarrow$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Set & $\sigma$ & CM4IR & A1 & CM4IR & A1\\\midrule
+Cat&.025&\ru{27.179}&\bt{27.455}&\ru{.3266}&\bt{.2998}\\
+Cat&.050&\ru{26.537}&\bt{26.573}&\ru{.3494}&\bt{.3429}\\
+Bedroom&.025&\ru{26.132}&\bt{26.165}&\ru{.2956}&\bt{.2816}\\
+Bedroom&.050&\bt{25.590}&\ru{25.536}&\ru{.3207}&\bt{.3189}\\\midrule
+Mean&both&\ru{26.359}&\bt{26.432}&\ru{.3231}&\bt{.3108}\\\bottomrule
+\end{tabular}}
+\subsection{Results and Discussion}
+\subsubsection{Comparison Experiments.}
+Across all 600 images, A1 gains 0.073 dB on average (95\% interval $[0.057,0.088]$) and reduces LPIPS by 0.0123. SSIM rises from 0.7545 to 0.7599. Both PSNR and LPIPS improve on 397 images. Both worsen on 49. Table~\ref{tab:full} shows the clearest gain on cats at the lower noise level.
+
+\Fig[.95]{effects}{A1 minus CM4IR on the 434 additional images. Bars show paired 95\% intervals. Points to the right of zero favor A1 for PSNR, and those to the left favor A1 for LPIPS.}
+\noindent On the 434 additional images, the average changes are $+0.067$ dB $[0.049,0.085]$ and $-0.0123$ LPIPS $[-0.0136,-0.0110]$. Both directions agree with the complete sets. The PSNR gain remains below our practical reference of 0.1 dB. The effect at high noise is close to zero when averaged over the two domains. Inspecting the two domains separately reveals a loss on bedrooms (Fig.~\ref{fig:effects}).
+\pg
+\Tab{base}{Comparison on the 434 additional images. Scores are averaged equally over domains and noise levels. Raw A1 is the third prediction before the final low-resolution correction.}{
+\begin{tabular}{lrrr}
+\toprule
+Method & PSNR $\uparrow$ & LPIPS $\downarrow$ & SSIM $\uparrow$\\\midrule
+Bicubic &24.146&.4923&.6095\\
+DRUNet then bicubic &25.309&.3670&.7232\\
+DPIR, four iterations &25.974&.3626&.7494\\
+CM4IR, published offsets &26.295&.3232&.7535\\
+Raw A1 &\ru{26.311}&\bt{.3101}&\ru{.7582}\\
+A1 &\bt{26.363}&\ru{.3110}&\bt{.7590}\\\bottomrule
+\end{tabular}}
+\noindent Table~\ref{tab:base} shows that denoising the observation before ordinary enlargement improves PSNR by 1.163 dB. It still leaves a gap of more than 1 dB to A1. Median time per observation was 606 ms for A1, 804 ms for CM4IR and 126 ms for the four-iteration DPIR control on this machine. Timing includes the denoiser when used and excludes loading and scoring.
+\subsubsection{Ablation Study.}
+\textit{Final correction.} Comparing the last two rows isolates the effect of moving toward the denoised target. It adds 0.052 dB on average. After averaging over the two noise levels, all 434 images gain PSNR. LPIPS increases by 0.00084 on average, so the denoiser does not improve every measure.
+
+\textit{Projected update.} In a separate experiment on 32 cats and 32 bedrooms, we gave both methods the same three CM calls and the same final DRUNet correction. The control kept the original backprojection recurrence at those three times. Our initialization and projected updates together improved PSNR by 0.237 dB $[0.194,0.295]$ and reduced LPIPS by 0.0293. This larger difference is relative to a shortened control, which has a different starting point from four-call CM4IR.
+
+\textit{Feedback alone.} In the same 64-image experiment, we restored only the measured part of the signed difference in the last input. The earlier predictions stayed fixed. Adding this term lowered PSNR by 0.012 dB and increased LPIPS by 0.0197. Reversing its sign lowered PSNR by 0.851 dB. These very different outcomes show why a test that changes the sign alone cannot tell us whether omitting the term is helpful.
+
+\textit{Choice of weight.} Replacing all $q_i$ by their mean in the same 64-image experiment improved PSNR over A1 by 0.0025 dB and reduced LPIPS by 0.00115. Thus the directional bound is useful for controlling injected noise, but the available results give no accuracy advantage over a single weight.
+\pg
+\Fig{safe}{Two examples at $\sigma=0.050$. Cat 236 is near the median PSNR change among the saved Cat examples. Bedroom 278 has the largest PSNR loss among the saved Bedroom examples at this level.}
+\lead{Failure cases} The cat's outline in Fig.~\ref{fig:safe} is clearer after either learned restoration, while the grass remains difficult to reproduce. A1 gains 0.063 dB over CM4IR for Cat 236. In Bedroom 278, smooth walls and a sharp window frame coexist with a patterned bed. Much of the pattern disappears. A1 falls from 28.257 to 27.779 dB relative to CM4IR and LPIPS rises from 0.2682 to 0.2824. We selected these examples from 17 stored images per domain. They illustrate the variation in outcomes.
+
+On the 214 additional bedrooms at high noise, the measured contribution to MSE falls by $42.9\times10^{-6}$ while the unmeasured contribution rises by $90.1\times10^{-6}$. The second change is larger and error increases overall. At lower noise on cats, the corresponding changes are $-85.4$ and $+20.2$ in the same units. This time the measured improvement dominates.
+\section{Conclusion}
+We separated the feedback in few-step super-resolution according to what the sensor measures. On two full LSUN sets this change, together with a low-resolution correction, improved average PSNR and LPIPS over CM4IR. Most of the measured error reduction was offset by a loss in the unmeasured part. The loss was particularly clear for noisy bedrooms.
+
+The experiments concern two noise levels, one known blur and downsampling rule, and domain-specific pretrained models. They leave open how well the method works with real camera noise. The next question is whether the estimated detail can be adjusted using only information available from one observation.
+\pg
+\input{references}
+\end{document}

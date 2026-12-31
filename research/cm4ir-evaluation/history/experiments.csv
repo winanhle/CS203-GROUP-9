@@ -1,0 +1,98 @@
+source,source_order,trial_id,phase_or_hypothesis,data,operator,noise,nfe_or_budget,status_or_decision
+Course records,1,B00,Colab baseline,"""57 LSUN Cat""",,,,Historical summary
+Course records,2,B01,Local GPU baseline,"""57 LSUN Cat""",,,,Reaggregated
+Course records,3,B02,Center-hole inpainting and context ablation,"""300 LSUN Cat""",,,,Reaggregated
+Course records,4,B03,Retrospective router,"""300 LSUN Cat x 3 masks""",,,,Development
+Original registry,1,A01,baseline audit,"""archived Oxford""",box,0.075,4,complete
+Original registry,2,A02,baseline audit,"""archived Oxford subset""",box,0.075,4,complete
+Original registry,3,P01,first pilot,"""archived Oxford subset""",box,0.075,4,interrupted on degenerate drift
+Original registry,4,P02,first pilot,"""archived Oxford subset""",box,0.025,4,complete
+Original registry,5,P03,first pilot,"""archived Oxford subset""",box,0.075,4,failed promotion gate
+Original registry,6,C01,method-only calibration,"""synthetic Gaussian profile""",orthogonal DCT,iid Gaussian,0,complete
+Original registry,7,P04,second pilot,"""archived Oxford subset""",box,0.025,4,passed CM4IR promotion gate
+Original registry,8,P05,second pilot,"""archived Oxford subset""",box,0.075,4,failed PnP promotion gate
+Original registry,9,S01,simulation,"""independent held-out Gaussian draws""",orthogonal DCT,nominal and misspecified,0,complete
+Original registry,10,F01,frozen primary and secondary,"""new Oxford split""",box,0.025,4,primary passed
+Original registry,11,F02,frozen stress,"""new Oxford split same identities""",box,0.075,4,complete
+Original registry,12,B01,development transfer,"""archived LSUN Cat subset""",bicubic,0.05,4,complete
+Original registry,13,B02,development transfer,"""archived LSUN Cat""",bicubic,0.05,4,complete
+Original registry,14,S02,secondary oracle stress,"""synthetic Gaussian same draws""",orthogonal DCT,known and mistaken covariance,0,complete
+Original registry,15,Q01,retrospective visualization,"""new Oxford primary""",box,0.025,4,complete
+Original registry,16,N01,follow-up diagnostic,"""archived Oxford same subsets""",box,coupled 0.025 and 0.075,4,complete
+Original registry,17,E01,external frozen primary and secondary,"""COCO bed validation""",box,0.025,4,coverage passed with mixed quality
+Original registry,18,E02,external frozen stress,"""COCO bed same identities""",box,0.075,4,complete
+Original registry,19,E03,external paired audit,"""COCO bed same identities""",box,coupled 0.025 and 0.075,4,complete
+Original registry,20,F01,refusal audit,"""COCO bed refused proposals""",box,0.025,4,complete
+Original registry,21,F02,development pilot,"""COCO bed prior refusal and approval images""",box,0.025,4,complete
+Original registry,22,F03,frozen external directional validation,"""Places365-Standard bedroom validation""",box,0.025,4,passed CM4IR primary
+Original registry,23,F04,frozen external directional transfer,"""AFHQ v1 cat validation with Cat256 L2 checkpoint""",bicubic,0.025,4,passed CM4IR primary
+Original registry,24,F05,frozen blind noise transfer,"""same AFHQ v1 cats and observations as F04""",bicubic,0.025 hidden,4,LPIPS passed and CM4IR unsplit PSNR margin missed
+Original registry,25,F06,blind power diagnostic,"""same AFHQ proposals as F05""",bicubic,0.025 hidden,0 additional,coverage improved and CM4IR unsplit PSNR margin missed
+Original registry,26,F07,blind band pilot,"""48 previously evaluated AFHQ validation cats""",bicubic,0.025 hidden,4,selected tau 0.5
+Original registry,27,F08,blind band confirmation,"""remaining AFHQ validation cats""",bicubic,0.025 hidden,4,coverage and LPIPS pass with PSNR interval crossing margin
+Original registry,28,M01,controlled mechanism,"""archived AFHQ cats""",bicubic,0.025 hidden,4,frequency dose effects and inactive CM4IR scale knob
+Original registry,29,M02,post-hoc oracle factorization,"""archived blind full-spectrum AFHQ CM4IR""",bicubic,0.025 hidden,0 additional,completed
+Original registry,30,M03,fixed covariance development,"""separate archived AFHQ cats""",bicubic,0.025 hidden,4,no certification gain
+Original registry,31,M04,proposal mechanism development,"""separate archived AFHQ cats""",bicubic,0.025 hidden,0 additional,improved over raw spectral and BlockJS
+Original registry,32,R01,paired mechanism,"""AFHQ and Oxford cats""",bicubic and box,0.025 and 0.05 hidden,4,late alignment collapse in CM4IR replicated in both datasets
+Original registry,33,R02,fixed-anchor direction development,"""AFHQ and Oxford cats""",bicubic and box,0.025 and 0.05 hidden,4,policy gate failed against strong ridge
+Original registry,34,R03,guidance dose and checkpoint intervention,"""Oxford cats""",bicubic,0.025 and 0.05 hidden,4,dose reduction increased alignment and degraded quality
+Original registry,35,R04,additional information audit,"""AFHQ and Oxford cats""",bicubic,0.025 and 0.05 hidden,4,second capture and known scale improved separate bottlenecks
+Original registry,36,T01,four-state conditional prediction,"""AFHQ and Oxford cats""",bicubic and box,0.025 and 0.05 hidden,4,high-noise Oxford predictive and policy comparisons passed
+Original registry,37,T02,conditional stage attribution,"""held AFHQ and Oxford cats""",bicubic and box,0.025 and 0.05 hidden,4,earlier changes add signal beyond last change in the outer bands
+Original registry,38,T03,edit magnitude check,"""held Oxford cats""",bicubic,0.05 hidden,4,small policy gain persisted under magnitude adaptation
+Original registry,39,G01,in-sampler oracle headroom,"""AFHQ and Oxford cats""",bicubic,0.025 and 0.05 hidden,4,late measurement headroom and stronger null oracle uncovered
+Original registry,40,G02,practical feedback intervention,"""AFHQ Oxford and Places""",bicubic and box,0.025 and 0.05 hidden,4,low-noise measured feedback damping improved and NLM-based target failed
+Original registry,41,G03,low-noise operator and checkpoint transfer,"""Oxford and Places""",bicubic and box,0.025 hidden,4,PSNR and LPIPS improved in all three transfer strata
+Original registry,42,G04,null transport and proxy decomposition,"""AFHQ and Oxford""",bicubic,0.025 and 0.05 hidden,4,proxy direction failed and null scaling deteriorated
+Original registry,43,G05,reversal hypothesis,"""AFHQ and Oxford""",bicubic,0.025 and 0.05 hidden,4,none realized substantive null oracle headroom
+Original registry,44,F01,blind feedback calibration,"""AFHQ cats""",bicubic,10 levels and 30 noise repeats,4,noise-conditioned risk selected over trajectory features
+Original registry,45,F02,held feedback transition,"""Oxford cats""",bicubic,10 levels and 80 noise repeats,4,sign change near .039 with a low-noise PSNR and LPIPS gain
+Original registry,46,F03,held transfer,"""Oxford cats and Places bedrooms""",bicubic and box,5 levels,4,low-noise gain replicated in all three strata
+Original registry,47,F04,equal-energy causal oracle,"""held Oxford cats""",bicubic,.025 and .05,4,high-noise reflection loses 6.84 dB relative to native
+Original registry,48,F05,frozen independent confirmation,"""COCO reserved cat crops""",bicubic,.025 and .038 and .050 with 26 repeated captures,4,all frozen endpoints passed on 416 observations
+Experiment ledger,1,screen-53f7b5108d31,H1-5,"""DATASET_MANIFESTS/discovery.json""",,,522,"Suppression, reordering, shared noise, antithetic pairs, skipped steps. Reject uniform suppression and simple splitting. Probe PnP sensitivity."
+Experiment ledger,2,couple-371fd79565fd,H6,"""DATASET_MANIFESTS/discovery.json""",,,160,Marginal-preserving projected anticorrelation improves PnP. Test simpler row suppression.
+Experiment ledger,3,fold-02b61d68b6c1,H7,"""DATASET_MANIFESTS/discovery.json""",,,168,"Keep data steps when skipping the prior. Check tuning, identity versus truncation and domain shift."
+Experiment ledger,4,alloc-7bd960350434,H6-7,"""DATASET_MANIFESTS/discovery.json""",,,264,Matched penalty search exposes cheaper null-only control. Transfer without fitting.
+Experiment ledger,5,compress-0dfcbe630350,H8,"""DATASET_MANIFESTS/discovery.json""",,,144,Test projection recurrence and variance matching. Inspect against time perturbations before promotion.
+Experiment ledger,6,oxford50-306c5c74026c,H6-7,"""DATASET_MANIFESTS/discovery.json""",,,200,Fixed transfer. Evaluate preservation of PnP quality separately from cross-solver superiority.
+Experiment ledger,7,oxford25-13f9c9479e79,H6-7,"""DATASET_MANIFESTS/discovery.json""",,,160,Fixed transfer. Evaluate preservation of PnP quality separately from cross-solver superiority.
+Experiment ledger,8,box50-b9bb43a9de89,H6-7,"""DATASET_MANIFESTS/discovery.json""",,,160,Fixed transfer. Evaluate preservation of PnP quality separately from cross-solver superiority.
+Experiment ledger,9,places50-3e5fd0d8c021,H6-7,"""DATASET_MANIFESTS/discovery.json""",,,160,Fixed transfer. Evaluate preservation of PnP quality separately from cross-solver superiority.
+Experiment ledger,10,floor-815646cf8a0c,H7,"""DATASET_MANIFESTS/discovery_all.json""",,,144,Change the clamped tail length. Check failure outside the floor regime.
+Experiment ledger,11,distance-e61c982eda77,H7,"""DATASET_MANIFESTS/discovery_all.json""",,,96,Distinguish trajectory fidelity from risk cancellation using paired pixel errors.
+Experiment ledger,12,proxoxford50-1a6622bd16d5,H7,"""DATASET_MANIFESTS/discovery_all.json""",,,16,Test whether harmonic proximal completion alone explains the effect. Compare restoring first momentum term.
+Experiment ledger,13,intoxford50-8d21356596dc,H9,"""DATASET_MANIFESTS/discovery_all.json""",,,96,"Measure budget interaction against equal energy controls, using first capture only."
+Experiment ledger,14,proxoxford25-560064e70bf3,H7,"""DATASET_MANIFESTS/discovery_all.json""",,,16,Test whether harmonic proximal completion alone explains the effect. Compare restoring first momentum term.
+Experiment ledger,15,intoxford25-4a68fd408b23,H9,"""DATASET_MANIFESTS/discovery_all.json""",,,96,"Measure budget interaction against equal energy controls, using first capture only."
+Experiment ledger,16,proxbox50-e2ac64799edf,H7,"""DATASET_MANIFESTS/discovery_all.json""",,,16,Test whether harmonic proximal completion alone explains the effect. Compare restoring first momentum term.
+Experiment ledger,17,intbox50-6b49f1f46ab2,H9,"""DATASET_MANIFESTS/discovery_all.json""",,,96,"Measure budget interaction against equal energy controls, using first capture only."
+Experiment ledger,18,proxplaces50-bb2ba0bef646,H7,"""DATASET_MANIFESTS/discovery_all.json""",,,16,Test whether harmonic proximal completion alone explains the effect. Compare restoring first momentum term.
+Experiment ledger,19,intplaces50-1f57858ed335,H9,"""DATASET_MANIFESTS/discovery_all.json""",,,96,"Measure budget interaction against equal energy controls, using first capture only."
+Experiment ledger,20,kernelavg-7aedecb1a479,H9,"""DATASET_MANIFESTS/discovery_all.json""",,,256,Crossover with fixed scenes. Estimate operator interaction and report replication half separately.
+Experiment ledger,21,energyavg-890dfe765944,H10,"""DATASET_MANIFESTS/discovery_all.json""",,,96,Match lifted variance and test whether the operator interaction persists.
+Experiment ledger,22,kernelcubic-f16d9cabff83,H9,"""DATASET_MANIFESTS/discovery_all.json""",,,128,Crossover with fixed scenes. Estimate operator interaction and report replication half separately.
+Experiment ledger,23,energycubic-27cb9d2af8d7,H10,"""DATASET_MANIFESTS/discovery_all.json""",,,96,Match lifted variance and test whether the operator interaction persists.
+Experiment ledger,24,blindcubic50-a9157a36986f,H10,"""DATASET_MANIFESTS/discovery_all.json""",,,64,Blind decision on the remaining 16 cases. Compare both constants and shortcuts.
+Experiment ledger,25,blindcubic38-4b364d82be4e,H10,"""DATASET_MANIFESTS/discovery_all.json""",,,64,Blind decision on the remaining 16 cases. Compare both constants and shortcuts.
+Experiment ledger,26,blindavg50-5717343f34c3,H10,"""DATASET_MANIFESTS/discovery_all.json""",,,64,Blind decision on the remaining 16 cases. Compare both constants and shortcuts.
+Experiment ledger,27,blindavg65-bbcb9dc021d7,H10,"""DATASET_MANIFESTS/discovery_all.json""",,,64,Blind decision on the remaining 16 cases. Compare both constants and shortcuts.
+Experiment ledger,28,selective-pilot-9bf9b66171a8,Official replay and coarse two-call search,4 unique file labels across 12 entries,,,624,SELECTIVE_RESULTS.md
+Experiment ledger,29,selective-refine-9bf9b66171a8,Two-call local search,4 unique file labels across 12 entries,,,156,SELECTIVE_RESULTS.md
+Experiment ledger,30,selective-frontier-9bf9b66171a8,All 16 masks and local versus propagated errors,6 unique file labels across 18 entries,,,378,SELECTIVE_RESULTS.md
+Experiment ledger,31,selective-fusion-9bf9b66171a8,Weak-call compression and three-step tuning,6 unique file labels across 18 entries,,,387,SELECTIVE_RESULTS.md
+Experiment ledger,32,selective-eval-9bf9b66171a8,Locked face and bedroom comparisons,66 unique file labels across 66 entries,,,1771,SELECTIVE_RESULTS.md
+Experiment ledger,33,selective-noise-bdb14eb0f15e,Supplemental stochastic fusion,60 unique file labels across 60 entries,,,180,SELECTIVE_RESULTS.md
+Experiment ledger,34,selective-time-f6a911a10640,Matched 3-step timing control,60 unique file labels across 60 entries,,,180,SELECTIVE_RESULTS.md
+Experiment ledger,35,selective-swap-0e816eba9f74,Tail checkpoint crossover,12 unique file labels across 12 entries,,,72,SELECTIVE_RESULTS.md
+Experiment ledger,36,selective-factor-ceb491bf422d,Checkpoint pair interaction,14 unique file labels across 14 entries,,,140,SELECTIVE_RESULTS.md
+Experiment ledger,37,selective-cross3-8445d4d15dbc,Single late external call,20 unique file labels across 20 entries,,,100,SELECTIVE_RESULTS.md
+Experiment ledger,38,selective-calibration-cc3ff921234c,For each checkpoint separately maximize mean PSNR and minimize mean LPIPS on dev. Compare PSNR-selected B minus PSNR-selected F as primary. Average two draws per image before bootstrap.,22 unique file labels across 22 entries,,,504,SELECTIVE_RESULTS.md
+Experiment ledger,39,selective-matched-f24b0258061c,Effect of extra analytical iteration at selected PSNR timing,16 unique file labels across 16 entries,,,96,SELECTIVE_RESULTS.md
+Experiment ledger,40,landscape-released-339c98b96ddb,,"""""",,,2160,LANDSCAPE_RESULTS.md
+Experiment ledger,41,landscape-physics-08d991f6ac67,,"""""",,,3360,LANDSCAPE_RESULTS.md
+Experiment ledger,42,landscape-ddrm-1ba569681749,,"""""",,,512,LANDSCAPE_RESULTS.md
+Experiment ledger,43,landscape-controls-e5ff181ccb8f,,"""""",,,1632,LANDSCAPE_RESULTS.md
+Experiment ledger,44,landscape-sensor-009a7983cbf8,,"""""",,,696,LANDSCAPE_RESULTS.md
+Experiment ledger,45,landscape-kernels-3e74ad069d9a,,"""""",,,960,LANDSCAPE_RESULTS.md

@@ -1,0 +1,20 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "repositories": {
+    "bench-cm": "e5fe0a02ea63184a26ac34a1c504818d26b3c592",
+    "bench-dpir": "15bca3fcc1f3cc51a1f99ccf027691e278c19354",
+    "pnp-cm": "c1bfb46e8f22442e871ab9e83310eb6d98fb6acb"
+  },
+  "checkpoint_sha256": {
+    "cd_bedroom256_lpips.pt": "61238b8de0ba4976ec35a60fd4786a02a862df0960aa8a2554467e9486e71252",
+    "celeba.pt": "86c002bad677280d0038dcb5ec5cd867012e8d0798c3dbb740e7db89be267ed0",
+    "vgg16-397923af.pth": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+    "vgg.pth": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+    "cat-checkpoint.pt": "e56343f9fce32260396578734e480c2752a45c517920e8a4f20cf7f79ea9333f",
+    "drunet_color.pth": "479abe3c5327dfd10ff54a80ec7d4098ca80752a5c9492cdff31cee430bec4b4"
+  }
+}

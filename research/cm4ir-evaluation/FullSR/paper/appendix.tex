@@ -1,0 +1,143 @@
+\pg
+\appendix
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\section{Operator and Network Conventions}
+\subsection{The Sensor}
+For one spatial axis, let $D\in\mathbb R^{64\times256}$ be the downsampling matrix. For taps $i=0,\ldots,15$ set $a_i=|i-7.5|/4$. The unnormalized kernel is
+\begin{equation}
+ k(a)=\begin{cases}
+ 1.5a^3-2.5a^2+1,&0\le a\le1,\\
+ -0.5a^3+2.5a^2-4a+2,&1<a<2,\\
+ 0,&a\ge2.
+ \end{cases}
+\end{equation}
+For output index $j$ starting at zero, add weight $k(a_i)/\sum_l k(a_l)$ to source index $u=4j+i-6$. Reflect $u<0$ to $-u-1$ and $u\ge256$ to $511-u$. Multiple contributions to one entry are summed. On each color plane the observation is $DXD^\top$. A generic bicubic resize with different padding, antialiasing or coordinate alignment may give different results.
+
+If $D=U_0S_0V_0^\top$, the nonzero singular values in two dimensions are pairwise products of the one-dimensional singular values, repeated for each color. Applying $V^\top$ requires only left and right multiplication by the small factors. We can apply $Q$ by subtraction without forming a basis of 184,320 vectors. The evaluation uses the archived SRConv implementation. The portable alternative constructs a thin basis directly and may round differently.
+
+\subsection{A Consistency Call}
+For scheduled scale $t$, the clean prediction at zero time offset is the signed box projection of
+\begin{equation}
+ \frac{0.25u}{(t-0.002)^2+0.25}
+ +\frac{0.5(t-0.002)}{\sqrt{t^2+0.25}}
+ F_\theta\left(\frac{u}{\sqrt{t^2+0.25}},250\log t\right).
+\end{equation}
+$F_\theta$ is the pretrained noise-conditioned network. The CM4IR reference uses the release's type-zero option, which changes the log-time argument to $250\log((1+\delta_j)t_j)$ while retaining the boundary scalings at $t_j$. Changing both the scalings and time would implement another comparator. A1 uses the unshifted form throughout.
+\pg
+% 28
+\section{Schedule, Controls and Exact Scoring}
+We form 1,000 linearly spaced diffusion coefficients $\beta_k$ from 0.0001 to 0.02 inclusive, indexed from zero. The initial cumulative factor is $\alpha_1=\prod_{k=0}^{i_N+1}(1-\beta_k)$. The remaining factors satisfy $\alpha_{j+1}=\min(0.9999,(1+\gamma)\alpha_j)$ and $t_j=\sqrt{1-\alpha_j}$. The table gives rounded values for checking an implementation.
+
+\Tab{offsets}{Schedule and four offsets, following the CM4IR supplemental settings~\cite{cm}. All algorithms use the same operator and simulated reading.}{
+\begin{tabular}{lrrll}
+\toprule
+$\sigma$&$i_N$&$\gamma$&Times&Domain and offsets\\\midrule
+.025&400&.7&.8989, .8207, .6672, .2381&Cat $(0,.3,0,0)$\\
+&&&&Bedroom $(0,.5,.1,0)$\\
+.050&250&.2&.6937, .6144, .5030, .3218&Cat $(.1,.1,0,0)$\\
+&&&&Bedroom $(0,.3,.05,.1)$\\\bottomrule
+\end{tabular}}
+\lead{CM4IR} Initialize with $A^\dagger y+t_1\xi_1$. Use all four slots, unit backprojection, zero regularization and $\eta=0.1$. In the noisy case the last prediction is returned without a further data replacement.
+
+\lead{Bicubic and DPIR controls} The interpolation control enlarges by four with bicubic interpolation and corners unaligned. We test it on the noisy image and on the DRUNet estimate. The four-iteration DPIR variant begins with the former enlargement before clipping. For four log-spaced denoising scales $b_j$ from $49/255$ to $\max(\sigma,4/255)$, set $\rho_j=0.23\sigma^2/b_j^2$. Each data step computes
+\begin{equation}
+ (A^\top A+\rho_j I)^{-1}(A^\top y+\rho_j x).
+\end{equation}
+We use the color DRUNet on unit intensities with its noise channel, and undo each iteration's prescribed geometric transform. This is a short adaptation to the common sensor.
+
+\lead{Metrics} RGB PSNR is $-10\log_{10}\mse$ for unit intensities. SSIM uses an $11\times11$ normalized Gaussian of standard deviation 1.5, valid windows, per-channel moments and constants $0.01^2,0.03^2$. VGG-LPIPS version 0.1 uses signed images. No evaluation border is removed.
+
+\subsection{Additional Crossover Protocol}\label{app:swap}
+After the main analysis, we fixed a hash ordering of the additional images and took the first 16 per domain. We added 70 to each first-draw seed and used a second reading five seeds later. We crossed readings only at the final CM update. Both histories shared the internal fields. We checked the CM4IR replay against its released implementation on the first position of each cell. The maximum discrepancy between the predicted and observed input MSE interaction was below $0.020\times10^{-6}$. These fresh draws contribute no new images to the main comparison.
+\pg
+% 29
+\section{Why the Two Error Summaries Can Disagree}\label{app:aggregation}
+Within a domain and noise cell, let $b_i>0$ denote the reference solver's MSE and $u_i$ the fractional change from this reference. Use a bar for an empirical mean over images and covariance with denominator equal to the number of images. Then
+\begin{align}
+ \overline{\Delta\mse}&=\overline{bu}=\bar b\,\bar u+\operatorname{Cov}(b,u),\\
+ \overline{\ps}&=-\frac{10}{\log 10}\,\overline{\log(1+u)}.
+\end{align}
+The first identity isolates how heavily difficult images influence the MSE difference. The second gives the log of a geometric mean ratio. Jensen's inequality implies that the average PSNR change is at least $-10\log_{10}(1+\bar u)$. It places no corresponding bound using $\overline{bu}/\bar b$ without information on the covariance.
+
+\Tab{aggregation}{A1 minus CM4IR on the additional sample. The middle three columns are in millionths of MSE. The final columns compare the mean of per-image dB changes with the dB change constructed from the two mean MSEs.}{
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Condition&$\bar u$ (\%)&$\bar b\bar u$&Cov.&Total&Mean dB&Pooled dB\\\midrule
+Cat .025&$-5.60$&$-167.2$&102.0&$-65.2$&$+.261$&$+.096$\\
+Cat .050&$-.71$&$-23.5$&25.8&$+2.3$&$+.033$&$-.003$\\
+Bedroom .025&$-.58$&$-17.5$&18.2&$+.7$&$+.032$&$-.001$\\
+Bedroom .050&$+1.35$&$+45.2$&1.9&$+47.2$&$-.056$&$-.061$\\\bottomrule
+\end{tabular}}
+\noindent At high noise on cats the average fractional error declines by about 0.71\%. Multiplying this fraction by the baseline mean error would predict a saving of $23.5\times10^{-6}$. Positive covariance offsets that saving and reverses the arithmetic MSE comparison. The low-noise Bedroom cell behaves similarly. Both differences are small in absolute terms.
+
+\lead{Sensitivity to the unit of analysis} Giving every image identical weight changes the two-domain PSNR effect from 0.06734 to 0.06845 dB. Removing any one image and recomputing both means gives effects between 0.06534 and 0.07043 dB. The LPIPS range is $-0.01235$ to $-0.01204$. No single observation accounts for the primary direction. These are sensitivity checks on a fixed set of images.
+\pg
+% 30
+\section{An Exact Control for Image-Specific Gains}\label{app:permutation}
+Consider a single solver and one domain and noise cell. Hold its predicted gains $a_i$, weights $\omega_i$ and oracle values $o_i$ fixed. Define the mean change in relative preclip loss as
+\begin{equation}
+ J(a)=\overline{\omega a^2}-2\overline{\omega o a}.
+\end{equation}
+If a uniformly random permutation $\pi$ reassigns gains to images, each reassigned value has first and second moments $\bar a$ and $\overline{a^2}$. Linearity of expectation gives
+\begin{align}
+ \EE_\pi J(a_\pi)&=\bar\omega\,\overline{a^2}-2\overline{\omega o}\,\bar a,\\
+ \EE_\pi J(a_\pi)-J(a)&=2\operatorname{Cov}(\omega o,a)-\operatorname{Cov}(\omega,a^2).
+\end{align}
+The identity is exact for a finite set. Dependence between assignments does not affect the mean. Reassigning the two levels with a shared permutation within a domain also leaves this expectation unchanged. The expression describes expected loss, without a randomization test of significance.
+
+\lead{Two sources of change} Replacing all gains by their cell mean gives $\EE_\pi J(a_\pi)-J(\bar a)=\bar\omega\,\operatorname{Var}(a)$. This is the risk paid for variation unrelated to individual outcomes. The remaining difference $J(\bar a)-J(a)$ measures the advantage of the actual predictions over their own mean. Neither term refits a coefficient to the outcomes.
+
+\Fig[.93]{risk}{Relative preclip risk curves for a common extra gain on A1. Dots show the best reference-informed constant in each additional cell. The minima for bedrooms lie farther to the right than those for cats.}
+\noindent For A1 the expected shuffled change is $-0.6351\%$, the mean-only change is $-0.8308\%$, and the actual change is $-1.1075\%$. Thus the loss increase on shuffling consists of 0.1957 percentage points due to unaligned variation and 0.2767 due to losing the observed advantage over a common mean.
+\pg
+% 31
+\section{Calibration and Clipping Diagnostics}
+\Fig[.99]{calibration}{Predicted and oracle gain averaged within eight equal-count bins per domain and solver, pooling both scales. Bin averages use $\omega=E/B$. Points on the dashed line achieve their weighted target in that bin. Predictions are bounded and oracle values are unconstrained.}
+\noindent The oracle favors attenuation in 142 of 868 A1 observations, whereas the predictor chooses a negative gain in 50. At the upper bound, 63 observations receive exactly 0.50. None reach the lower bound. On CM4IR, the corresponding counts are 117, 16, eight and zero. A global positive multiplier misses this variation.
+
+\lead{An exact clipping correction} Let $D(a)$ be the reduction in unit-scale MSE from clipping $c+av$ into the signed image box. Then $D(a)\ge0$, but the change from the already clipped base is
+\begin{equation}
+ \mse(x(a))-\mse(x(0))=Ca+Ea^2-D(a)+D(0).
+\end{equation}
+A negative preclip change suffices only if the original clipping benefit does not exceed the new benefit by more than the predicted saving. Unlike the raw endpoint in Proposition 3, $c$ here can already be outside the box.
+
+\Tab{clip}{Mean clipping benefit in millionths of MSE. The last column counts observations where the sign of the fitted versus cell comparison changes after clipping, out of 868 per solver.}{
+\begin{tabular}{lrrrrr}
+\toprule
+Solver&Base&Fixed&Cell&Fit&Sign changes\\\midrule
+A1&1.043&1.057&1.490&3.191&9\\
+CM4IR&0.000&0.332&0.660&1.792&10\\\bottomrule
+\end{tabular}}
+\noindent Before clipping, the largest observed sensor RMS of $Av/2$ was below $3.1\times10^{-6}$ on both branches. The analytical statement $Av=0$ applies in exact arithmetic. Clipping and finite precision are both relevant when checking this property numerically.
+\pg
+% 32
+\section{Per-Image Variation and Calibration Parameters}
+\Fig[.97]{scatter}{Every additional image, averaging its two noise levels. Teal indicates joint improvement by A1 over CM4IR, orange joint deterioration and blue a tradeoff. Axes are shared.}
+\noindent Cat 225 has the most negative PSNR difference, $-1.204$ dB. Cat 50 has the largest increase, $+1.027$ dB. Across both domains, the middle 90\% of changes span $-0.301$ to $+0.366$ dB. Paired averages alone would hide this spread.
+
+\Tab{fit}{Slopes for the standardized features in their order of definition. The intercept is unpenalized. Use the full-precision means, scales, intercepts and coefficients in the accompanying data to reproduce predictions.}{
+\begin{tabular}{lrrlrr}
+\toprule
+Term&A1&CM4IR&Term&A1&CM4IR\\\midrule
+$d$&.05608&$-.00062$&$p_2-p_1$&$-.02628$&$-.00540$\\
+$s$&$-.00360$&.02221&$p_4-p_2$&$-.00445$&$-.03562$\\
+$ds$&.03456&.03505&$p_8-p_4$&$-.00043$&$-.00395$\\
+$l$&.08634&.04318&$h_1$&$-.00951$&.02896\\
+$p_1-l$&.00242&.02946&$h_8-h_1$&$-.02271$&$-.03604$\\
+Intercept&.27449&.23148&&&\\\bottomrule
+\end{tabular}}
+\noindent For A1 the cell gains are 0.17985 and 0.15814 on cats, then 0.32655 and 0.36836 on bedrooms, with low noise first. For CM4IR the corresponding values are 0.15214, 0.24022, 0.15030 and 0.33037. The slopes are conditional on correlated predictors. Their signs do not describe causal effects of changing texture or noise.
+\pg
+% 33
+\section{Reproduction and Evidence Boundaries}
+\lead{Execution environment} We used Python 3.12.10, NumPy 2.5.4, PyTorch 2.14.1 with CUDA 13.0, and an NVIDIA GeForce RTX 4050 Laptop GPU. Batch size was one. The consistency backbone ran with half-precision conversion and an attention projection input cast. The data terms and DRUNet used single precision. TF32 was disabled. We accumulated the quadratic coefficients using double precision.
+
+\lead{Randomness} Sensor seeds start at 72,000,000 for Bedroom and 72,100,000 for Cat. We add 100 times the zero-based index $i$. The four artificial fields use offsets one through four on CUDA. The seed stays fixed across scales. Only the first draw from previously repeated evaluations enters the benchmark. For each LSUN bootstrap panel, NumPy's default generator starts from 30122026. We sort IDs inside each stratum and draw Cat then Bedroom. The earlier matched test used seed 120306. The earlier history intervention used 59017.
+
+\lead{Audit path} The design record identifies the image, reading seed, split role, reference file digest and exact archived result where applicable. The analysis verifies the 600 distinct RGB digests, checks the 1,200 paired records, reconstructs per-image differences and validates the sum of projected errors. The exported long table has 11,200 method observations. Only two methods are imported from each of the 320 earlier observations. Twelve are available for the other 880. Historical development rows are excluded from the additional dataset.
+
+\lead{Inference without a reference} The portable interface accepts a unit-scale RGB array, known noise, domain, seed and locally supplied networks. We checked the fitted path with the archived operator on Cat 268 at low noise and Bedroom 278 at high noise. Both PSNR differences from the evaluation path were below 0.00004 dB. The largest display discrepancy was one eight-bit level. The conversion through unit-scale input and the portable numerical path can alter low-order bits.
+
+\lead{Availability and use} The public repository supplies source, fitted coefficients, per-case numerical results and audit scripts. The original input images, model weights, reconstructed samples and intermediate tensors stay outside Git. The face evaluation reports indexed numerical results only. A generated texture should not be treated as evidence that an object or identity was present in the scene.

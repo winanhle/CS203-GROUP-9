@@ -1,0 +1,27 @@
+\next{DESIGN AND CONTROLS}{5 \quad Experimental design}
+\subt{From an earlier intervention to a new test}
+Our earlier study scored 3,024 single-use perturbations. In bicubic PnP-CM at sensor standard deviation $\sigma=0.050$, the largest late input displacement reached only 68.6--68.8\% of the smallest early one across the two noise signs and twelve observations. Equal measurement-space doses did not isolate the role of trajectory history. We reuse the earlier operator tests and scalar choices. All paired crossings use new sensor draws.
+
+\subt{Data, splits and checks}
+Each input is a $256\times256$ RGB center crop. We simulate white Gaussian measurement noise on a unit intensity scale. The network uses signed intensities with twice that noise scale. Bicubic reduction uses separable 16-tap Keys filtering with edge-inclusive reflection and stride four. The second operator is zero-padded separable Gaussian blur, five taps per axis with width parameter 10. This is nearly box blur and has full numerical rank here. The corrected SVD implementation repeats the singular values in RGB order and retains all modes.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Panel & Images & Pairs per cell & Scope\\
+\midrule
+Prior tuning & 3 & --- & One image from each development domain\\
+Development & 9 & 12 & Three each from Bedroom, Kodak, CelebA-HQ\\
+Confirmation & 32 & 36 & Previously unused CelebA-HQ images\\
+Stress test & 6 & 6 & Two further development images per domain\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capn{\textbf{Table 1.} A pair contains two independent sensor fields. We share internal draws across its four cells. The stress test is separate from the 32-image confirmation.}
+
+We used the Bedroom consistency prior on LSUN Bedroom and Kodak, and the face prior on CelebA-HQ. The solver pair shares a checkpoint within domain. At $\sigma=0.050$, the selected CM4IR gains were 1 for SR and 0.8 for blur. The PnP-CM penalty multiplier was 1 for both. DPIR uses a fixed four-step adaptation with DRUNet and the common linear solve. No claim depends on a ranking of the three solvers' ordinary PSNR.
+
+\subt{Protocol and inference}
+The development study specified negative $\Cout$ for CM4IR on SR and positive $\Cout$ for both proximal controls. For each matched probe we normalize $B_\beta(y_a-y_b)$ to RMS 0.0125, with $\beta=0$ on SR and 0.01 on blur in signed coordinates. The confirmation plan froze after the development gate passed. Image order was hash-based. We screened exact pixels and a 63-bit cosine-transform fingerprint against the development pool and earlier selections. All 32 selections passed on the first draw. This checks images, not person identity.
+
+We average repeat pairs within image and resample whole images in 20,000 paired bootstrap draws, stratified by domain for development. We use percentile intervals. The confirmation requires both a lower 95\% limit above 0.10 dB for $\Delta_{\rm dB}$ and an upper limit below zero for $\Cout$ in CM4IR SR. Seven secondary intervals divide the nominal error rate by seven. The sample size reflects compute budget. See the appendix for a correction made after image release.

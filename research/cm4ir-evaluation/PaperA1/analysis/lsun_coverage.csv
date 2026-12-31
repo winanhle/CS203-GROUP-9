@@ -1,0 +1,601 @@
+domain,index,status,record25,record50,available_methods,seed
+bed,0,unscored,,,,72000000
+bed,1,amplitude,amplitude/test/bed_1_25_0.json,amplitude/test/bed_1_50_0.json,boost delta delta_boost loop,72000100
+bed,2,unscored,,,,72000200
+bed,3,unscored,,,,72000300
+bed,4,first,records/test/bed_4_25_0.json,records/test/bed_4_50_0.json,delta loop native,72000400
+bed,5,matched,followup/matched/bed_5_25_0.json,followup/matched/bed_5_50_0.json,delta loop native,72000500
+bed,6,unscored,,,,72000600
+bed,7,unscored,,,,72000700
+bed,8,unscored,,,,72000800
+bed,9,unscored,,,,72000900
+bed,10,unscored,,,,72001000
+bed,11,unscored,,,,72001100
+bed,12,unscored,,,,72001200
+bed,13,first,records/test/bed_13_25_0.json,records/test/bed_13_50_0.json,delta loop native,72001300
+bed,14,dev_A1,,,,72001400
+bed,15,unscored,,,,72001500
+bed,16,unscored,,,,72001600
+bed,17,unscored,,,,72001700
+bed,18,unscored,,,,72001800
+bed,19,unscored,,,,72001900
+bed,20,unscored,,,,72002000
+bed,21,unscored,,,,72002100
+bed,22,matched,followup/matched/bed_22_25_0.json,followup/matched/bed_22_50_0.json,delta loop native,72002200
+bed,23,amplitude,amplitude/test/bed_23_25_0.json,amplitude/test/bed_23_50_0.json,boost delta delta_boost loop,72002300
+bed,24,unscored,,,,72002400
+bed,25,unscored,,,,72002500
+bed,26,amplitude,amplitude/test/bed_26_25_0.json,amplitude/test/bed_26_50_0.json,boost delta delta_boost loop,72002600
+bed,27,unscored,,,,72002700
+bed,28,unscored,,,,72002800
+bed,29,unscored,,,,72002900
+bed,30,unscored,,,,72003000
+bed,31,matched,followup/matched/bed_31_25_0.json,followup/matched/bed_31_50_0.json,delta loop native,72003100
+bed,32,unscored,,,,72003200
+bed,33,unscored,,,,72003300
+bed,34,matched,followup/matched/bed_34_25_0.json,followup/matched/bed_34_50_0.json,delta loop native,72003400
+bed,35,first,records/test/bed_35_25_0.json,records/test/bed_35_50_0.json,delta loop native,72003500
+bed,36,unscored,,,,72003600
+bed,37,unscored,,,,72003700
+bed,38,unscored,,,,72003800
+bed,39,amplitude,amplitude/test/bed_39_25_0.json,amplitude/test/bed_39_50_0.json,boost delta delta_boost loop,72003900
+bed,40,unscored,,,,72004000
+bed,41,unscored,,,,72004100
+bed,42,unscored,,,,72004200
+bed,43,unscored,,,,72004300
+bed,44,unscored,,,,72004400
+bed,45,amplitude,amplitude/test/bed_45_25_0.json,amplitude/test/bed_45_50_0.json,boost delta delta_boost loop,72004500
+bed,46,unscored,,,,72004600
+bed,47,unscored,,,,72004700
+bed,48,unscored,,,,72004800
+bed,49,dev_A1,,,,72004900
+bed,50,matched,followup/matched/bed_50_25_0.json,followup/matched/bed_50_50_0.json,delta loop native,72005000
+bed,51,unscored,,,,72005100
+bed,52,unscored,,,,72005200
+bed,53,unscored,,,,72005300
+bed,54,first,records/test/bed_54_25_0.json,records/test/bed_54_50_0.json,delta loop native,72005400
+bed,55,unscored,,,,72005500
+bed,56,unscored,,,,72005600
+bed,57,amplitude,amplitude/test/bed_57_25_0.json,amplitude/test/bed_57_50_0.json,boost delta delta_boost loop,72005700
+bed,58,unscored,,,,72005800
+bed,59,unscored,,,,72005900
+bed,60,unscored,,,,72006000
+bed,61,unscored,,,,72006100
+bed,62,unscored,,,,72006200
+bed,63,unscored,,,,72006300
+bed,64,unscored,,,,72006400
+bed,65,unscored,,,,72006500
+bed,66,unscored,,,,72006600
+bed,67,unscored,,,,72006700
+bed,68,unscored,,,,72006800
+bed,69,unscored,,,,72006900
+bed,70,unscored,,,,72007000
+bed,71,unscored,,,,72007100
+bed,72,unscored,,,,72007200
+bed,73,unscored,,,,72007300
+bed,74,first,records/test/bed_74_25_0.json,records/test/bed_74_50_0.json,delta loop native,72007400
+bed,75,unscored,,,,72007500
+bed,76,matched,followup/matched/bed_76_25_0.json,followup/matched/bed_76_50_0.json,delta loop native,72007600
+bed,77,matched,followup/matched/bed_77_25_0.json,followup/matched/bed_77_50_0.json,delta loop native,72007700
+bed,78,unscored,,,,72007800
+bed,79,unscored,,,,72007900
+bed,80,unscored,,,,72008000
+bed,81,unscored,,,,72008100
+bed,82,unscored,,,,72008200
+bed,83,matched,followup/matched/bed_83_25_0.json,followup/matched/bed_83_50_0.json,delta loop native,72008300
+bed,84,unscored,,,,72008400
+bed,85,amplitude,amplitude/test/bed_85_25_0.json,amplitude/test/bed_85_50_0.json,boost delta delta_boost loop,72008500
+bed,86,matched,followup/matched/bed_86_25_0.json,followup/matched/bed_86_50_0.json,delta loop native,72008600
+bed,87,unscored,,,,72008700
+bed,88,unscored,,,,72008800
+bed,89,unscored,,,,72008900
+bed,90,amplitude,amplitude/test/bed_90_25_0.json,amplitude/test/bed_90_50_0.json,boost delta delta_boost loop,72009000
+bed,91,unscored,,,,72009100
+bed,92,unscored,,,,72009200
+bed,93,unscored,,,,72009300
+bed,94,matched,followup/matched/bed_94_25_0.json,followup/matched/bed_94_50_0.json,delta loop native,72009400
+bed,95,unscored,,,,72009500
+bed,96,unscored,,,,72009600
+bed,97,prior_dev,,,,72009700
+bed,98,unscored,,,,72009800
+bed,99,unscored,,,,72009900
+bed,100,unscored,,,,72010000
+bed,101,matched,followup/matched/bed_101_25_0.json,followup/matched/bed_101_50_0.json,delta loop native,72010100
+bed,102,unscored,,,,72010200
+bed,103,amplitude,amplitude/test/bed_103_25_0.json,amplitude/test/bed_103_50_0.json,boost delta delta_boost loop,72010300
+bed,104,matched,followup/matched/bed_104_25_0.json,followup/matched/bed_104_50_0.json,delta loop native,72010400
+bed,105,unscored,,,,72010500
+bed,106,unscored,,,,72010600
+bed,107,unscored,,,,72010700
+bed,108,unscored,,,,72010800
+bed,109,first,records/test/bed_109_25_0.json,records/test/bed_109_50_0.json,delta loop native,72010900
+bed,110,unscored,,,,72011000
+bed,111,unscored,,,,72011100
+bed,112,unscored,,,,72011200
+bed,113,first,records/test/bed_113_25_0.json,records/test/bed_113_50_0.json,delta loop native,72011300
+bed,114,unscored,,,,72011400
+bed,115,amplitude,amplitude/test/bed_115_25_0.json,amplitude/test/bed_115_50_0.json,boost delta delta_boost loop,72011500
+bed,116,matched,followup/matched/bed_116_25_0.json,followup/matched/bed_116_50_0.json,delta loop native,72011600
+bed,117,unscored,,,,72011700
+bed,118,unscored,,,,72011800
+bed,119,unscored,,,,72011900
+bed,120,amplitude,amplitude/test/bed_120_25_0.json,amplitude/test/bed_120_50_0.json,boost delta delta_boost loop,72012000
+bed,121,unscored,,,,72012100
+bed,122,unscored,,,,72012200
+bed,123,unscored,,,,72012300
+bed,124,unscored,,,,72012400
+bed,125,matched,followup/matched/bed_125_25_0.json,followup/matched/bed_125_50_0.json,delta loop native,72012500
+bed,126,unscored,,,,72012600
+bed,127,unscored,,,,72012700
+bed,128,unscored,,,,72012800
+bed,129,unscored,,,,72012900
+bed,130,unscored,,,,72013000
+bed,131,matched,followup/matched/bed_131_25_0.json,followup/matched/bed_131_50_0.json,delta loop native,72013100
+bed,132,unscored,,,,72013200
+bed,133,unscored,,,,72013300
+bed,134,unscored,,,,72013400
+bed,135,unscored,,,,72013500
+bed,136,amplitude,amplitude/test/bed_136_25_0.json,amplitude/test/bed_136_50_0.json,boost delta delta_boost loop,72013600
+bed,137,unscored,,,,72013700
+bed,138,matched,followup/matched/bed_138_25_0.json,followup/matched/bed_138_50_0.json,delta loop native,72013800
+bed,139,amplitude,amplitude/test/bed_139_25_0.json,amplitude/test/bed_139_50_0.json,boost delta delta_boost loop,72013900
+bed,140,unscored,,,,72014000
+bed,141,first,records/test/bed_141_25_0.json,records/test/bed_141_50_0.json,delta loop native,72014100
+bed,142,unscored,,,,72014200
+bed,143,unscored,,,,72014300
+bed,144,unscored,,,,72014400
+bed,145,unscored,,,,72014500
+bed,146,unscored,,,,72014600
+bed,147,unscored,,,,72014700
+bed,148,unscored,,,,72014800
+bed,149,unscored,,,,72014900
+bed,150,unscored,,,,72015000
+bed,151,unscored,,,,72015100
+bed,152,unscored,,,,72015200
+bed,153,unscored,,,,72015300
+bed,154,unscored,,,,72015400
+bed,155,unscored,,,,72015500
+bed,156,matched,followup/matched/bed_156_25_0.json,followup/matched/bed_156_50_0.json,delta loop native,72015600
+bed,157,unscored,,,,72015700
+bed,158,prior_dev,,,,72015800
+bed,159,unscored,,,,72015900
+bed,160,unscored,,,,72016000
+bed,161,unscored,,,,72016100
+bed,162,unscored,,,,72016200
+bed,163,unscored,,,,72016300
+bed,164,matched,followup/matched/bed_164_25_0.json,followup/matched/bed_164_50_0.json,delta loop native,72016400
+bed,165,unscored,,,,72016500
+bed,166,unscored,,,,72016600
+bed,167,amplitude,amplitude/test/bed_167_25_0.json,amplitude/test/bed_167_50_0.json,boost delta delta_boost loop,72016700
+bed,168,unscored,,,,72016800
+bed,169,unscored,,,,72016900
+bed,170,unscored,,,,72017000
+bed,171,unscored,,,,72017100
+bed,172,unscored,,,,72017200
+bed,173,unscored,,,,72017300
+bed,174,unscored,,,,72017400
+bed,175,amplitude,amplitude/test/bed_175_25_0.json,amplitude/test/bed_175_50_0.json,boost delta delta_boost loop,72017500
+bed,176,unscored,,,,72017600
+bed,177,unscored,,,,72017700
+bed,178,unscored,,,,72017800
+bed,179,first,records/test/bed_179_25_0.json,records/test/bed_179_50_0.json,delta loop native,72017900
+bed,180,unscored,,,,72018000
+bed,181,unscored,,,,72018100
+bed,182,amplitude,amplitude/test/bed_182_25_0.json,amplitude/test/bed_182_50_0.json,boost delta delta_boost loop,72018200
+bed,183,unscored,,,,72018300
+bed,184,matched,followup/matched/bed_184_25_0.json,followup/matched/bed_184_50_0.json,delta loop native,72018400
+bed,185,unscored,,,,72018500
+bed,186,unscored,,,,72018600
+bed,187,unscored,,,,72018700
+bed,188,unscored,,,,72018800
+bed,189,unscored,,,,72018900
+bed,190,first,records/test/bed_190_25_0.json,records/test/bed_190_50_0.json,delta loop native,72019000
+bed,191,unscored,,,,72019100
+bed,192,unscored,,,,72019200
+bed,193,unscored,,,,72019300
+bed,194,unscored,,,,72019400
+bed,195,first,records/test/bed_195_25_0.json,records/test/bed_195_50_0.json,delta loop native,72019500
+bed,196,unscored,,,,72019600
+bed,197,unscored,,,,72019700
+bed,198,unscored,,,,72019800
+bed,199,matched,followup/matched/bed_199_25_0.json,followup/matched/bed_199_50_0.json,delta loop native,72019900
+bed,200,amplitude,amplitude/test/bed_200_25_0.json,amplitude/test/bed_200_50_0.json,boost delta delta_boost loop,72020000
+bed,201,unscored,,,,72020100
+bed,202,prior_dev,,,,72020200
+bed,203,unscored,,,,72020300
+bed,204,unscored,,,,72020400
+bed,205,amplitude,amplitude/test/bed_205_25_0.json,amplitude/test/bed_205_50_0.json,boost delta delta_boost loop,72020500
+bed,206,amplitude,amplitude/test/bed_206_25_0.json,amplitude/test/bed_206_50_0.json,boost delta delta_boost loop,72020600
+bed,207,unscored,,,,72020700
+bed,208,first,records/test/bed_208_25_0.json,records/test/bed_208_50_0.json,delta loop native,72020800
+bed,209,unscored,,,,72020900
+bed,210,amplitude,amplitude/test/bed_210_25_0.json,amplitude/test/bed_210_50_0.json,boost delta delta_boost loop,72021000
+bed,211,unscored,,,,72021100
+bed,212,matched,followup/matched/bed_212_25_0.json,followup/matched/bed_212_50_0.json,delta loop native,72021200
+bed,213,matched,followup/matched/bed_213_25_0.json,followup/matched/bed_213_50_0.json,delta loop native,72021300
+bed,214,unscored,,,,72021400
+bed,215,unscored,,,,72021500
+bed,216,unscored,,,,72021600
+bed,217,unscored,,,,72021700
+bed,218,unscored,,,,72021800
+bed,219,unscored,,,,72021900
+bed,220,unscored,,,,72022000
+bed,221,unscored,,,,72022100
+bed,222,unscored,,,,72022200
+bed,223,unscored,,,,72022300
+bed,224,unscored,,,,72022400
+bed,225,first,records/test/bed_225_25_0.json,records/test/bed_225_50_0.json,delta loop native,72022500
+bed,226,amplitude,amplitude/test/bed_226_25_0.json,amplitude/test/bed_226_50_0.json,boost delta delta_boost loop,72022600
+bed,227,unscored,,,,72022700
+bed,228,unscored,,,,72022800
+bed,229,amplitude,amplitude/test/bed_229_25_0.json,amplitude/test/bed_229_50_0.json,boost delta delta_boost loop,72022900
+bed,230,unscored,,,,72023000
+bed,231,unscored,,,,72023100
+bed,232,amplitude,amplitude/test/bed_232_25_0.json,amplitude/test/bed_232_50_0.json,boost delta delta_boost loop,72023200
+bed,233,first,records/test/bed_233_25_0.json,records/test/bed_233_50_0.json,delta loop native,72023300
+bed,234,unscored,,,,72023400
+bed,235,unscored,,,,72023500
+bed,236,unscored,,,,72023600
+bed,237,unscored,,,,72023700
+bed,238,unscored,,,,72023800
+bed,239,amplitude,amplitude/test/bed_239_25_0.json,amplitude/test/bed_239_50_0.json,boost delta delta_boost loop,72023900
+bed,240,amplitude,amplitude/test/bed_240_25_0.json,amplitude/test/bed_240_50_0.json,boost delta delta_boost loop,72024000
+bed,241,amplitude,amplitude/test/bed_241_25_0.json,amplitude/test/bed_241_50_0.json,boost delta delta_boost loop,72024100
+bed,242,amplitude,amplitude/test/bed_242_25_0.json,amplitude/test/bed_242_50_0.json,boost delta delta_boost loop,72024200
+bed,243,first,records/test/bed_243_25_0.json,records/test/bed_243_50_0.json,delta loop native,72024300
+bed,244,unscored,,,,72024400
+bed,245,amplitude,amplitude/test/bed_245_25_0.json,amplitude/test/bed_245_50_0.json,boost delta delta_boost loop,72024500
+bed,246,unscored,,,,72024600
+bed,247,matched,followup/matched/bed_247_25_0.json,followup/matched/bed_247_50_0.json,delta loop native,72024700
+bed,248,unscored,,,,72024800
+bed,249,unscored,,,,72024900
+bed,250,unscored,,,,72025000
+bed,251,unscored,,,,72025100
+bed,252,unscored,,,,72025200
+bed,253,amplitude,amplitude/test/bed_253_25_0.json,amplitude/test/bed_253_50_0.json,boost delta delta_boost loop,72025300
+bed,254,unscored,,,,72025400
+bed,255,unscored,,,,72025500
+bed,256,unscored,,,,72025600
+bed,257,unscored,,,,72025700
+bed,258,unscored,,,,72025800
+bed,259,matched,followup/matched/bed_259_25_0.json,followup/matched/bed_259_50_0.json,delta loop native,72025900
+bed,260,unscored,,,,72026000
+bed,261,matched,followup/matched/bed_261_25_0.json,followup/matched/bed_261_50_0.json,delta loop native,72026100
+bed,262,unscored,,,,72026200
+bed,263,matched,followup/matched/bed_263_25_0.json,followup/matched/bed_263_50_0.json,delta loop native,72026300
+bed,264,unscored,,,,72026400
+bed,265,unscored,,,,72026500
+bed,266,unscored,,,,72026600
+bed,267,matched,followup/matched/bed_267_25_0.json,followup/matched/bed_267_50_0.json,delta loop native,72026700
+bed,268,unscored,,,,72026800
+bed,269,amplitude,amplitude/test/bed_269_25_0.json,amplitude/test/bed_269_50_0.json,boost delta delta_boost loop,72026900
+bed,270,unscored,,,,72027000
+bed,271,unscored,,,,72027100
+bed,272,unscored,,,,72027200
+bed,273,amplitude,amplitude/test/bed_273_25_0.json,amplitude/test/bed_273_50_0.json,boost delta delta_boost loop,72027300
+bed,274,unscored,,,,72027400
+bed,275,matched,followup/matched/bed_275_25_0.json,followup/matched/bed_275_50_0.json,delta loop native,72027500
+bed,276,unscored,,,,72027600
+bed,277,matched,followup/matched/bed_277_25_0.json,followup/matched/bed_277_50_0.json,delta loop native,72027700
+bed,278,unscored,,,,72027800
+bed,279,unscored,,,,72027900
+bed,280,first,records/test/bed_280_25_0.json,records/test/bed_280_50_0.json,delta loop native,72028000
+bed,281,unscored,,,,72028100
+bed,282,unscored,,,,72028200
+bed,283,prior_dev,,,,72028300
+bed,284,unscored,,,,72028400
+bed,285,unscored,,,,72028500
+bed,286,matched,followup/matched/bed_286_25_0.json,followup/matched/bed_286_50_0.json,delta loop native,72028600
+bed,287,unscored,,,,72028700
+bed,288,unscored,,,,72028800
+bed,289,unscored,,,,72028900
+bed,290,unscored,,,,72029000
+bed,291,unscored,,,,72029100
+bed,292,unscored,,,,72029200
+bed,293,matched,followup/matched/bed_293_25_0.json,followup/matched/bed_293_50_0.json,delta loop native,72029300
+bed,294,unscored,,,,72029400
+bed,295,amplitude,amplitude/test/bed_295_25_0.json,amplitude/test/bed_295_50_0.json,boost delta delta_boost loop,72029500
+bed,296,unscored,,,,72029600
+bed,297,unscored,,,,72029700
+bed,298,unscored,,,,72029800
+bed,299,matched,followup/matched/bed_299_25_0.json,followup/matched/bed_299_50_0.json,delta loop native,72029900
+cat,0,unscored,,,,72100000
+cat,1,unscored,,,,72100100
+cat,2,unscored,,,,72100200
+cat,3,unscored,,,,72100300
+cat,4,unscored,,,,72100400
+cat,5,unscored,,,,72100500
+cat,6,unscored,,,,72100600
+cat,7,unscored,,,,72100700
+cat,8,unscored,,,,72100800
+cat,9,unscored,,,,72100900
+cat,10,unscored,,,,72101000
+cat,11,matched,followup/matched/cat_11_25_0.json,followup/matched/cat_11_50_0.json,delta loop native,72101100
+cat,12,unscored,,,,72101200
+cat,13,unscored,,,,72101300
+cat,14,unscored,,,,72101400
+cat,15,unscored,,,,72101500
+cat,16,unscored,,,,72101600
+cat,17,unscored,,,,72101700
+cat,18,unscored,,,,72101800
+cat,19,unscored,,,,72101900
+cat,20,unscored,,,,72102000
+cat,21,unscored,,,,72102100
+cat,22,matched,followup/matched/cat_22_25_0.json,followup/matched/cat_22_50_0.json,delta loop native,72102200
+cat,23,matched,followup/matched/cat_23_25_0.json,followup/matched/cat_23_50_0.json,delta loop native,72102300
+cat,24,unscored,,,,72102400
+cat,25,unscored,,,,72102500
+cat,26,unscored,,,,72102600
+cat,27,unscored,,,,72102700
+cat,28,matched,followup/matched/cat_28_25_0.json,followup/matched/cat_28_50_0.json,delta loop native,72102800
+cat,29,amplitude,amplitude/test/cat_29_25_0.json,amplitude/test/cat_29_50_0.json,boost delta delta_boost loop,72102900
+cat,30,unscored,,,,72103000
+cat,31,amplitude,amplitude/test/cat_31_25_0.json,amplitude/test/cat_31_50_0.json,boost delta delta_boost loop,72103100
+cat,32,unscored,,,,72103200
+cat,33,unscored,,,,72103300
+cat,34,unscored,,,,72103400
+cat,35,unscored,,,,72103500
+cat,36,matched,followup/matched/cat_36_25_0.json,followup/matched/cat_36_50_0.json,delta loop native,72103600
+cat,37,unscored,,,,72103700
+cat,38,matched,followup/matched/cat_38_25_0.json,followup/matched/cat_38_50_0.json,delta loop native,72103800
+cat,39,unscored,,,,72103900
+cat,40,unscored,,,,72104000
+cat,41,amplitude,amplitude/test/cat_41_25_0.json,amplitude/test/cat_41_50_0.json,boost delta delta_boost loop,72104100
+cat,42,unscored,,,,72104200
+cat,43,unscored,,,,72104300
+cat,44,unscored,,,,72104400
+cat,45,unscored,,,,72104500
+cat,46,matched,followup/matched/cat_46_25_0.json,followup/matched/cat_46_50_0.json,delta loop native,72104600
+cat,47,unscored,,,,72104700
+cat,48,unscored,,,,72104800
+cat,49,amplitude,amplitude/test/cat_49_25_0.json,amplitude/test/cat_49_50_0.json,boost delta delta_boost loop,72104900
+cat,50,unscored,,,,72105000
+cat,51,amplitude,amplitude/test/cat_51_25_0.json,amplitude/test/cat_51_50_0.json,boost delta delta_boost loop,72105100
+cat,52,unscored,,,,72105200
+cat,53,unscored,,,,72105300
+cat,54,unscored,,,,72105400
+cat,55,unscored,,,,72105500
+cat,56,matched,followup/matched/cat_56_25_0.json,followup/matched/cat_56_50_0.json,delta loop native,72105600
+cat,57,unscored,,,,72105700
+cat,58,unscored,,,,72105800
+cat,59,unscored,,,,72105900
+cat,60,unscored,,,,72106000
+cat,61,unscored,,,,72106100
+cat,62,unscored,,,,72106200
+cat,63,unscored,,,,72106300
+cat,64,unscored,,,,72106400
+cat,65,unscored,,,,72106500
+cat,66,unscored,,,,72106600
+cat,67,unscored,,,,72106700
+cat,68,unscored,,,,72106800
+cat,69,unscored,,,,72106900
+cat,70,matched,followup/matched/cat_70_25_0.json,followup/matched/cat_70_50_0.json,delta loop native,72107000
+cat,71,unscored,,,,72107100
+cat,72,unscored,,,,72107200
+cat,73,first,records/test/cat_73_25_0.json,records/test/cat_73_50_0.json,delta loop native,72107300
+cat,74,first,records/test/cat_74_25_0.json,records/test/cat_74_50_0.json,delta loop native,72107400
+cat,75,amplitude,amplitude/test/cat_75_25_0.json,amplitude/test/cat_75_50_0.json,boost delta delta_boost loop,72107500
+cat,76,unscored,,,,72107600
+cat,77,unscored,,,,72107700
+cat,78,unscored,,,,72107800
+cat,79,matched,followup/matched/cat_79_25_0.json,followup/matched/cat_79_50_0.json,delta loop native,72107900
+cat,80,unscored,,,,72108000
+cat,81,unscored,,,,72108100
+cat,82,unscored,,,,72108200
+cat,83,unscored,,,,72108300
+cat,84,amplitude,amplitude/test/cat_84_25_0.json,amplitude/test/cat_84_50_0.json,boost delta delta_boost loop,72108400
+cat,85,unscored,,,,72108500
+cat,86,unscored,,,,72108600
+cat,87,matched,followup/matched/cat_87_25_0.json,followup/matched/cat_87_50_0.json,delta loop native,72108700
+cat,88,first,records/test/cat_88_25_0.json,records/test/cat_88_50_0.json,delta loop native,72108800
+cat,89,matched,followup/matched/cat_89_25_0.json,followup/matched/cat_89_50_0.json,delta loop native,72108900
+cat,90,unscored,,,,72109000
+cat,91,amplitude,amplitude/test/cat_91_25_0.json,amplitude/test/cat_91_50_0.json,boost delta delta_boost loop,72109100
+cat,92,unscored,,,,72109200
+cat,93,unscored,,,,72109300
+cat,94,unscored,,,,72109400
+cat,95,unscored,,,,72109500
+cat,96,unscored,,,,72109600
+cat,97,unscored,,,,72109700
+cat,98,unscored,,,,72109800
+cat,99,unscored,,,,72109900
+cat,100,unscored,,,,72110000
+cat,101,amplitude,amplitude/test/cat_101_25_0.json,amplitude/test/cat_101_50_0.json,boost delta delta_boost loop,72110100
+cat,102,unscored,,,,72110200
+cat,103,unscored,,,,72110300
+cat,104,unscored,,,,72110400
+cat,105,unscored,,,,72110500
+cat,106,unscored,,,,72110600
+cat,107,amplitude,amplitude/test/cat_107_25_0.json,amplitude/test/cat_107_50_0.json,boost delta delta_boost loop,72110700
+cat,108,unscored,,,,72110800
+cat,109,amplitude,amplitude/test/cat_109_25_0.json,amplitude/test/cat_109_50_0.json,boost delta delta_boost loop,72110900
+cat,110,matched,followup/matched/cat_110_25_0.json,followup/matched/cat_110_50_0.json,delta loop native,72111000
+cat,111,unscored,,,,72111100
+cat,112,unscored,,,,72111200
+cat,113,matched,followup/matched/cat_113_25_0.json,followup/matched/cat_113_50_0.json,delta loop native,72111300
+cat,114,unscored,,,,72111400
+cat,115,unscored,,,,72111500
+cat,116,first,records/test/cat_116_25_0.json,records/test/cat_116_50_0.json,delta loop native,72111600
+cat,117,amplitude,amplitude/test/cat_117_25_0.json,amplitude/test/cat_117_50_0.json,boost delta delta_boost loop,72111700
+cat,118,unscored,,,,72111800
+cat,119,unscored,,,,72111900
+cat,120,unscored,,,,72112000
+cat,121,amplitude,amplitude/test/cat_121_25_0.json,amplitude/test/cat_121_50_0.json,boost delta delta_boost loop,72112100
+cat,122,unscored,,,,72112200
+cat,123,first,records/test/cat_123_25_0.json,records/test/cat_123_50_0.json,delta loop native,72112300
+cat,124,unscored,,,,72112400
+cat,125,unscored,,,,72112500
+cat,126,unscored,,,,72112600
+cat,127,unscored,,,,72112700
+cat,128,unscored,,,,72112800
+cat,129,unscored,,,,72112900
+cat,130,unscored,,,,72113000
+cat,131,unscored,,,,72113100
+cat,132,amplitude,amplitude/test/cat_132_25_0.json,amplitude/test/cat_132_50_0.json,boost delta delta_boost loop,72113200
+cat,133,unscored,,,,72113300
+cat,134,unscored,,,,72113400
+cat,135,unscored,,,,72113500
+cat,136,unscored,,,,72113600
+cat,137,first,records/test/cat_137_25_0.json,records/test/cat_137_50_0.json,delta loop native,72113700
+cat,138,unscored,,,,72113800
+cat,139,unscored,,,,72113900
+cat,140,unscored,,,,72114000
+cat,141,matched,followup/matched/cat_141_25_0.json,followup/matched/cat_141_50_0.json,delta loop native,72114100
+cat,142,unscored,,,,72114200
+cat,143,matched,followup/matched/cat_143_25_0.json,followup/matched/cat_143_50_0.json,delta loop native,72114300
+cat,144,unscored,,,,72114400
+cat,145,unscored,,,,72114500
+cat,146,unscored,,,,72114600
+cat,147,unscored,,,,72114700
+cat,148,first,records/test/cat_148_25_0.json,records/test/cat_148_50_0.json,delta loop native,72114800
+cat,149,amplitude,amplitude/test/cat_149_25_0.json,amplitude/test/cat_149_50_0.json,boost delta delta_boost loop,72114900
+cat,150,unscored,,,,72115000
+cat,151,unscored,,,,72115100
+cat,152,matched,followup/matched/cat_152_25_0.json,followup/matched/cat_152_50_0.json,delta loop native,72115200
+cat,153,unscored,,,,72115300
+cat,154,unscored,,,,72115400
+cat,155,unscored,,,,72115500
+cat,156,unscored,,,,72115600
+cat,157,unscored,,,,72115700
+cat,158,unscored,,,,72115800
+cat,159,unscored,,,,72115900
+cat,160,unscored,,,,72116000
+cat,161,unscored,,,,72116100
+cat,162,unscored,,,,72116200
+cat,163,unscored,,,,72116300
+cat,164,unscored,,,,72116400
+cat,165,first,records/test/cat_165_25_0.json,records/test/cat_165_50_0.json,delta loop native,72116500
+cat,166,unscored,,,,72116600
+cat,167,matched,followup/matched/cat_167_25_0.json,followup/matched/cat_167_50_0.json,delta loop native,72116700
+cat,168,unscored,,,,72116800
+cat,169,unscored,,,,72116900
+cat,170,unscored,,,,72117000
+cat,171,amplitude,amplitude/test/cat_171_25_0.json,amplitude/test/cat_171_50_0.json,boost delta delta_boost loop,72117100
+cat,172,unscored,,,,72117200
+cat,173,first,records/test/cat_173_25_0.json,records/test/cat_173_50_0.json,delta loop native,72117300
+cat,174,unscored,,,,72117400
+cat,175,amplitude,amplitude/test/cat_175_25_0.json,amplitude/test/cat_175_50_0.json,boost delta delta_boost loop,72117500
+cat,176,unscored,,,,72117600
+cat,177,unscored,,,,72117700
+cat,178,amplitude,amplitude/test/cat_178_25_0.json,amplitude/test/cat_178_50_0.json,boost delta delta_boost loop,72117800
+cat,179,unscored,,,,72117900
+cat,180,amplitude,amplitude/test/cat_180_25_0.json,amplitude/test/cat_180_50_0.json,boost delta delta_boost loop,72118000
+cat,181,unscored,,,,72118100
+cat,182,matched,followup/matched/cat_182_25_0.json,followup/matched/cat_182_50_0.json,delta loop native,72118200
+cat,183,unscored,,,,72118300
+cat,184,unscored,,,,72118400
+cat,185,unscored,,,,72118500
+cat,186,unscored,,,,72118600
+cat,187,unscored,,,,72118700
+cat,188,unscored,,,,72118800
+cat,189,matched,followup/matched/cat_189_25_0.json,followup/matched/cat_189_50_0.json,delta loop native,72118900
+cat,190,unscored,,,,72119000
+cat,191,unscored,,,,72119100
+cat,192,unscored,,,,72119200
+cat,193,unscored,,,,72119300
+cat,194,matched,followup/matched/cat_194_25_0.json,followup/matched/cat_194_50_0.json,delta loop native,72119400
+cat,195,unscored,,,,72119500
+cat,196,unscored,,,,72119600
+cat,197,unscored,,,,72119700
+cat,198,amplitude,amplitude/test/cat_198_25_0.json,amplitude/test/cat_198_50_0.json,boost delta delta_boost loop,72119800
+cat,199,unscored,,,,72119900
+cat,200,first,records/test/cat_200_25_0.json,records/test/cat_200_50_0.json,delta loop native,72120000
+cat,201,amplitude,amplitude/test/cat_201_25_0.json,amplitude/test/cat_201_50_0.json,boost delta delta_boost loop,72120100
+cat,202,first,records/test/cat_202_25_0.json,records/test/cat_202_50_0.json,delta loop native,72120200
+cat,203,unscored,,,,72120300
+cat,204,unscored,,,,72120400
+cat,205,unscored,,,,72120500
+cat,206,first,records/test/cat_206_25_0.json,records/test/cat_206_50_0.json,delta loop native,72120600
+cat,207,matched,followup/matched/cat_207_25_0.json,followup/matched/cat_207_50_0.json,delta loop native,72120700
+cat,208,unscored,,,,72120800
+cat,209,unscored,,,,72120900
+cat,210,unscored,,,,72121000
+cat,211,unscored,,,,72121100
+cat,212,unscored,,,,72121200
+cat,213,unscored,,,,72121300
+cat,214,unscored,,,,72121400
+cat,215,unscored,,,,72121500
+cat,216,amplitude,amplitude/test/cat_216_25_0.json,amplitude/test/cat_216_50_0.json,boost delta delta_boost loop,72121600
+cat,217,unscored,,,,72121700
+cat,218,amplitude,amplitude/test/cat_218_25_0.json,amplitude/test/cat_218_50_0.json,boost delta delta_boost loop,72121800
+cat,219,unscored,,,,72121900
+cat,220,unscored,,,,72122000
+cat,221,unscored,,,,72122100
+cat,222,first,records/test/cat_222_25_0.json,records/test/cat_222_50_0.json,delta loop native,72122200
+cat,223,unscored,,,,72122300
+cat,224,unscored,,,,72122400
+cat,225,unscored,,,,72122500
+cat,226,unscored,,,,72122600
+cat,227,unscored,,,,72122700
+cat,228,unscored,,,,72122800
+cat,229,unscored,,,,72122900
+cat,230,unscored,,,,72123000
+cat,231,unscored,,,,72123100
+cat,232,unscored,,,,72123200
+cat,233,amplitude,amplitude/test/cat_233_25_0.json,amplitude/test/cat_233_50_0.json,boost delta delta_boost loop,72123300
+cat,234,unscored,,,,72123400
+cat,235,amplitude,amplitude/test/cat_235_25_0.json,amplitude/test/cat_235_50_0.json,boost delta delta_boost loop,72123500
+cat,236,unscored,,,,72123600
+cat,237,unscored,,,,72123700
+cat,238,unscored,,,,72123800
+cat,239,unscored,,,,72123900
+cat,240,first,records/test/cat_240_25_0.json,records/test/cat_240_50_0.json,delta loop native,72124000
+cat,241,unscored,,,,72124100
+cat,242,unscored,,,,72124200
+cat,243,unscored,,,,72124300
+cat,244,matched,followup/matched/cat_244_25_0.json,followup/matched/cat_244_50_0.json,delta loop native,72124400
+cat,245,unscored,,,,72124500
+cat,246,matched,followup/matched/cat_246_25_0.json,followup/matched/cat_246_50_0.json,delta loop native,72124600
+cat,247,amplitude,amplitude/test/cat_247_25_0.json,amplitude/test/cat_247_50_0.json,boost delta delta_boost loop,72124700
+cat,248,amplitude,amplitude/test/cat_248_25_0.json,amplitude/test/cat_248_50_0.json,boost delta delta_boost loop,72124800
+cat,249,unscored,,,,72124900
+cat,250,unscored,,,,72125000
+cat,251,matched,followup/matched/cat_251_25_0.json,followup/matched/cat_251_50_0.json,delta loop native,72125100
+cat,252,unscored,,,,72125200
+cat,253,unscored,,,,72125300
+cat,254,unscored,,,,72125400
+cat,255,unscored,,,,72125500
+cat,256,unscored,,,,72125600
+cat,257,unscored,,,,72125700
+cat,258,unscored,,,,72125800
+cat,259,unscored,,,,72125900
+cat,260,amplitude,amplitude/test/cat_260_25_0.json,amplitude/test/cat_260_50_0.json,boost delta delta_boost loop,72126000
+cat,261,unscored,,,,72126100
+cat,262,unscored,,,,72126200
+cat,263,matched,followup/matched/cat_263_25_0.json,followup/matched/cat_263_50_0.json,delta loop native,72126300
+cat,264,unscored,,,,72126400
+cat,265,matched,followup/matched/cat_265_25_0.json,followup/matched/cat_265_50_0.json,delta loop native,72126500
+cat,266,unscored,,,,72126600
+cat,267,amplitude,amplitude/test/cat_267_25_0.json,amplitude/test/cat_267_50_0.json,boost delta delta_boost loop,72126700
+cat,268,unscored,,,,72126800
+cat,269,unscored,,,,72126900
+cat,270,unscored,,,,72127000
+cat,271,unscored,,,,72127100
+cat,272,matched,followup/matched/cat_272_25_0.json,followup/matched/cat_272_50_0.json,delta loop native,72127200
+cat,273,unscored,,,,72127300
+cat,274,unscored,,,,72127400
+cat,275,first,records/test/cat_275_25_0.json,records/test/cat_275_50_0.json,delta loop native,72127500
+cat,276,matched,followup/matched/cat_276_25_0.json,followup/matched/cat_276_50_0.json,delta loop native,72127600
+cat,277,unscored,,,,72127700
+cat,278,matched,followup/matched/cat_278_25_0.json,followup/matched/cat_278_50_0.json,delta loop native,72127800
+cat,279,amplitude,amplitude/test/cat_279_25_0.json,amplitude/test/cat_279_50_0.json,boost delta delta_boost loop,72127900
+cat,280,unscored,,,,72128000
+cat,281,unscored,,,,72128100
+cat,282,unscored,,,,72128200
+cat,283,unscored,,,,72128300
+cat,284,unscored,,,,72128400
+cat,285,unscored,,,,72128500
+cat,286,unscored,,,,72128600
+cat,287,unscored,,,,72128700
+cat,288,unscored,,,,72128800
+cat,289,matched,followup/matched/cat_289_25_0.json,followup/matched/cat_289_50_0.json,delta loop native,72128900
+cat,290,unscored,,,,72129000
+cat,291,unscored,,,,72129100
+cat,292,matched,followup/matched/cat_292_25_0.json,followup/matched/cat_292_50_0.json,delta loop native,72129200
+cat,293,unscored,,,,72129300
+cat,294,amplitude,amplitude/test/cat_294_25_0.json,amplitude/test/cat_294_50_0.json,boost delta delta_boost loop,72129400
+cat,295,unscored,,,,72129500
+cat,296,amplitude,amplitude/test/cat_296_25_0.json,amplitude/test/cat_296_50_0.json,boost delta delta_boost loop,72129600
+cat,297,unscored,,,,72129700
+cat,298,unscored,,,,72129800
+cat,299,first,records/test/cat_299_25_0.json,records/test/cat_299_50_0.json,delta loop native,72129900

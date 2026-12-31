@@ -1,0 +1,162 @@
+% 7
+\pg
+\section{A Single-Reading Update}
+\subsection{Separating the Two Routes}
+Let $f_\theta(u,t)$ denote a consistency prediction with boundary scaling and output clipping. We index the four scheduled times in decreasing order. At conventional feedback steps define
+\begin{equation}
+ h_j=x_{j-1}+\kappa_j(x_{j-1}-u_{j-1})+\eta t_j\xi_j,\qquad
+ \kappa_j=\sqrt{1-\eta^2}\,t_j/t_{j-1}.
+\end{equation}
+We set $\eta=0.1$ and draw independent standard Gaussian fields $\xi_j$. The reference CM4IR input is $h_j+A^\dagger(y-Ax_{j-1})$. A1 uses three CM calls and one denoising call. Its first retained state and two updates are
+\begin{align}
+ u_2&=Vm+t_2Q\xi_2,\qquad x_2=f_\theta(u_2,t_2),\\
+ a&=V^\top x_{j-1},\qquad G_j=\diag\bigl(\min\{1,t_j/q_i\}\bigr),\\
+ u_j&=Qh_j+V[a+G_j(m-a)],\quad x_j=f_\theta(u_j,t_j),\quad j=3,4 .
+\end{align}
+Here $a$ is recomputed at each step. The reading enters initialization in full. Later updates preserve the signed residual and fresh field only in $Q$. In $P$, they form a convex mixture of the prediction and the observed coordinates. A1 uses the original time values without offsets.
+
+\Fig{scheme}{Signal paths in the fixed solver. The same $64\times64$ reading supplies the initialization, subsequent data steps and denoiser. Detail calibration, when used, is applied immediately before the final clip.}
+\noindent This design changes more than a feedback coefficient. It shortens the trajectory, reallocates a call and changes the distribution seen by the decoder. We therefore compare both with the full reference solver and with a shorter control that uses the same networks and terminal correction.
+\pg
+% 8
+\subsection{A Direct Noise Budget}
+In measured coordinates the new data contribution has noise term $GD_q\epsilon$. Holding the incoming prediction fixed, the largest possible standard deviation along a unit direction equals $\nn{GD_q}_{2\to2}$. One can ask which mixing matrix changes full data replacement as little as possible subject to a bound on this term.
+
+\lead{Proposition 2} For $q_i>0$ and $t\ge0$, the unique solution of
+\begin{equation}
+ \underset{G\in\mathbb R^{r\times r}}{\operatorname{minimize}}\ 
+ \nn{I-G}_F^2
+ \qquad\text{subject to}\quad \nn{GD_q}_{2\to2}\le t
+\end{equation}
+is $G_\star=\diag(\min\{1,t/q_i\})$.
+
+\textit{Proof.} Applying the norm bound to the $i$th unit vector gives $\nn{Ge_i}\le t/q_i$. The objective is the sum of $\nn{e_i-Ge_i}^2$. Its lower bound under the individual column constraints is obtained by projecting every $e_i$ onto the centered ball of radius $t/q_i$. These projections are unique. Stacking the resulting columns yields a diagonal matrix for which the singular values of $G_\star D_q$ are $\min(q_i,t)$. Hence the joint constraint is satisfied and the lower bound attained. Uniqueness follows column by column.\hfill$\square$
+
+\Fig[.96]{spectrum}{The gain applied to each singular value of the reflected operator. At lower noise the third slot fully replaces every measured coordinate. At higher noise the final slot limits every coordinate.}
+\noindent The result allows nondiagonal competitors. It is specific to the Frobenius penalty and the direct noise constraint. In particular, Fig.~\ref{fig:spectrum} does not describe the total distribution of the decoder input. The prior has already processed the same observation, so its errors can either reinforce or partially cancel the direct term.
+\pg
+% 9
+\subsection{Why the Bound Does Not Select a Risk Minimizer}
+Consider one coordinate of the incoming prediction with error $e$ and measurement error $\nu$. Define the second moments $r_e=\EE e^2$, $v=\EE\nu^2$ and $c=\EE[e\nu]$. We allow bias and dependence. The risk after mixing is
+\begin{equation}
+ R(g)=(1-g)^2r_e+g^2v+2g(1-g)c.
+\end{equation}
+When $r_e+v-2c>0$, the best convex weight is
+\begin{equation}
+ g_{\rm risk}=\clip_{[0,1]}\left(\frac{r_e-c}{r_e+v-2c}\right).
+\end{equation}
+Differentiating the quadratic gives this expression. If its curvature vanishes, then $\EE(e-\nu)^2=0$ and every weight ties. If the predictor is exact, the best weight is zero for a noisy observation even though the budget may admit full replacement.
+
+\lead{A sensitivity example} Normalize $v=1$ and suppose $r_e=0.25$. Independence would give $g=0.20$. Taking $c=0.25$ gives $g=0$, while $c=-0.25$ gives $g=2/7$. Both choices satisfy the second-moment constraint $c^2\le r_ev$. One cannot infer the preferred weight from either variance alone.
+
+\Tab{budget}{Direct update diagnostics. Active is the fraction of entries with $g_i<1$. The last column is the maximum direct standard deviation divided by $t_j$ for the single-weight control using the mean of the $q_i$.}{
+\begin{tabular}{lrrrrr}
+\toprule
+$\sigma$&Slot&$t_j$&Active&$\min g_i$&Common ratio\\\midrule
+.025&3&.6672&0.0\%&1.000&0.617\\
+.025&4&.2381&56.8\%&.578&1.609\\
+.050&3&.5030&48.0\%&.611&1.609\\
+.050&4&.3218&100.0\%&.391&1.609\\\bottomrule
+\end{tabular}}
+\noindent The cap keeps the largest direct scale within budget at both mixing steps. A single gain can exceed the bound by about 61\%. A measured comparison later shows that violating this particular bound need not degrade either score. We use it as a controllable design choice in the absence of known cross moments.
+
+\lead{A prediction for a final reading swap} Apply Proposition 1 to the new final input. Let $\Delta a$ and $\Delta m$ be the half differences of the two prediction and reading vectors in measured coordinates, converted to unit scale. Orthogonality eliminates all of $Qh_4$. Since $G=G_4$ is fixed across the four cells,
+\begin{equation}
+ \mathcal C_{\rm in}=\frac{4}{n}(\Delta a)^\top (I-G)G\Delta m,\qquad
+ |\mathcal C_{\rm in}|\le\frac{\nn{\Delta a}\nn{\Delta m}}{n}.
+\end{equation}
+The bound uses $g(1-g)\le1/4$. Full replacement and full rejection both eliminate the interaction in that direction. Intermediate weights can preserve it. Whether its magnitude is lower than in CM4IR depends on the histories.
+\pg
+% 10
+\subsection{The Low-Resolution Endpoint}
+Let $D$ be a pretrained color DRUNet receiving a fourth channel filled with $\sigma$. With $b=0.65$ define
+\begin{align}
+ z&=2D\bigl((y+1)/2,\sigma\bigr)-1,\qquad d=A^\dagger(z-Ax_4),\\
+ c_b(x_4)&=x_4+bd,\qquad \hat x=\clip_{[-1,1]}(c_b(x_4)).
+\end{align}
+The network runs once at $64\times64$. Its output does not affect earlier inputs. We selected the fraction on six development bedrooms before the comparisons reported here.
+
+\lead{Proposition 3} For a fixed target $z$, the untruncated endpoint satisfies
+\begin{align}
+ Pc_b(x)&=(1-b)Px+bA^\dagger z,\qquad Qc_b(x)=Qx,\\
+ \nn{c_b(x)-c_b(x')}^2&=(1-b)^2\nn{P(x-x')}^2+\nn{Q(x-x')}^2.
+\end{align}
+\textit{Proof.} Substitute $A^\dagger A=P$, multiply by each projector and use $QA^\dagger=0$. The final identity follows from orthogonality.\hfill$\square$
+
+Measured squared differences between two candidates with a common target retain a factor $0.1225$. A comparison between algorithms after the same correction is therefore less sensitive to differences in the measured component than a comparison of their raw predictions.
+
+\lead{A reference-based certificate} Put $e=x_4-\xt$. On the unit intensity scale, the exact change in MSE before clipping is
+\begin{equation}
+ \frac{2b\ip{Pe}{d}+b^2\nn d^2}{4n}.
+\end{equation}
+When $d\ne0$ and $b>0$, this is negative precisely when $b<-2\ip{Pe}{d}/\nn d^2$. Projection onto the image box cannot increase distance to a reference inside it. Since $x_4$ is already in the box, strict negativity suffices for improvement after clipping. If $d=0$ the step is inert.
+
+In the earlier matched experiment the sufficient condition held for all 128 image and noise pairs. It helps explain the direction of the observed PSNR change. Evaluating it requires the reference image and gives no test-time guarantee for a new scene. In particular, the certificate does not predict a change in LPIPS.
+
+\lead{A useful separation} Adding a null-space correction $av$ with $v=Qx_4$ gives a two-parameter family $x_4+bd+av$. The squared loss has no $ab$ term because $\ip dv=0$. Thus, for a fixed trajectory, the best absolute squared-error step along $v$ is independent of $b$ before clipping. A population regression weighted by relative error may still depend on $b$ through its denominator. This distinction lets us use the same directional analysis for both generators without assuming that their fitted coefficients coincide.
+\pg
+% 11
+\section{Estimating the Magnitude of Unobserved Detail}
+\subsection{A One-Dimensional Family}
+After the measured correction, take $x=x_4$, $c=c_b(x)$ and $v=Qx$. For CM4IR take its last, already bounded prediction as both $x$ and $c$. In either branch $Qc=v$ in exact arithmetic. We allow an extra gain $a$,
+\begin{equation}
+ x(a)=\clip_{[-1,1]}(c+av),\qquad a\in[-0.25,0.50].
+\end{equation}
+The range permits attenuation to 75\% or amplification to 150\% of the predicted detail. As $Av=0$, the linear reading is unchanged until clipping. The gain is global to one image and cannot switch to a different spatial pattern.
+
+Set $e=(c-\xt)/2$ and $w=v/2$. Three scalar quantities suffice to evaluate every gain before clipping,
+\begin{equation}
+ B=\nn e_n^2,\qquad C=2\ip ew_n,\qquad E=\nn w_n^2 .
+\end{equation}
+\lead{Proposition 4} If $E>0$, then
+\begin{align}
+ L(a)&=B+Ca+Ea^2=B-E(a^\star)^2+E(a-a^\star)^2,\\
+ a^\star&=-\frac{C}{2E}=\frac{\ip{Q\xt}{v}}{\nn v^2}-1.
+\end{align}
+\textit{Proof.} Expand $\nn{e+aw}_n^2$ and complete the square. Since $v=Qv$ and $Qc=v$, the numerator of $\ip{c-\xt}{v}$ reduces to $\nn v^2-\ip{Q\xt}{v}$. Substitution yields the second identity.\hfill$\square$
+
+For $E=0$ every gain returns the same image. Otherwise the best bounded gain is the interval projection of $a^\star$. An increase by $a>0$ strictly lowers the preclip loss exactly when $a^\star>a/2$. High predicted energy alone therefore does not warrant extra sharpening.
+
+\lead{What the oracle knows} The inner product in $a^\star$ requires hidden reference detail. Same-reading alternatives from Lemma 1 can require opposite changes. We use the oracle to evaluate the chosen direction and supply labels on an earlier calibration sample. The deployed predictor never receives it.
+\pg
+% 12
+\subsection{Conditional Risk and the Value of Adaptation}
+Let $X$ collect inference-time features. We target relative preclip loss $L(a)/B$ for $B>0$. This gives equal weight to a fractional reduction on an easy image and the same fractional reduction on a difficult one. With $\omega=E/B$, the only gain-dependent term in the completed square is $\omega(a-a^\star)^2$.
+
+\lead{Proposition 5} Suppose the required moments exist and $\EE[\omega\mid X]>0$. The optimal measurable scalar for this objective without bounds is
+\begin{equation}
+ g_X=\frac{\EE[\omega a^\star\mid X]}{\EE[\omega\mid X]} .
+\end{equation}
+For a bounded rule, project $g_X$ onto the admissible interval. If $Z$ is a coarsening of $X$, the excess risk of using the unconstrained $g_Z$ over $g_X$ is exactly
+\begin{equation}
+ \EE\bigl[\omega(g_Z-g_X)^2\bigr].
+\end{equation}
+\textit{Proof.} Condition the weighted square on $X$. Its derivative vanishes at $g_X$ and its curvature is $2\EE[\omega\mid X]$. For any $X$-measurable $g$, the mixed term in expanding $(g-a^\star)^2$ around $g_X$ vanishes in conditional expectation. Taking $g=g_Z$ and averaging proves the result. Interval projection minimizes the same conditional quadratic on a closed interval.\hfill$\square$
+
+Where $\EE[\omega\mid X]=0$, any action is equivalent. An exactly correct prediction with $B=0$ should be left unchanged for this loss. All evaluated calibration and comparison cases have positive $B$ and $E$.
+
+\lead{Why compare to a strong constant?} A category or noise label can predict typical detail strength. A regression that exploits these labels might outperform a universal gain without learning anything useful about an individual image. We therefore fit four cell constants by minimizing the identical relative risk on the calibration data. This is the comparator for the second planned test. The population identity above concerns ideal predictors. A finite sample, shrinkage, bounded gains, and clipping can change their empirical ranking.
+
+Relative risk approximates a PSNR change only locally. For a fractional MSE change $u$, the exact change is $-10\log_{10}(1+u)$. We score the final clipped images directly.
+\pg
+% 13
+\subsection{Fitting the Gain Without Further Neural Calls}
+The calibration sample contains 32 cats and 32 bedrooms, each at both noise levels. We use the same observations for two separate regressions, one per solver. Each regression uses 128 labeled cases from 64 images. The labels and energies were already available from an earlier amplitude study. Only the observable measurement features had to be computed.
+
+For the unit-scale reading $Y$, let $M$ be the mean of its three channels and $H=Y-M$ their centered residual. For $Z=M,H$ and $\ell\in\{1,2,4,8\}$ define $D_\ell(Z)$ as the average of the horizontal and vertical mean squared differences at separation $\ell$, over valid pixel pairs. Set
+\begin{equation}
+ p_\ell(Z)=\log\left(\max\{D_\ell(Z)-2k_Z\sigma^2,0\}+(\sigma/4)^2\right).
+\end{equation}
+Independent channel noise contributes variance $\sigma^2/3$ to $M$ and $2\sigma^2/3$ to each residual channel. Thus $k_M=1/3$ and $k_H=2/3$. Subtraction precedes a floor and logarithm. The resulting features need not be unbiased estimates of clean-image statistics.
+
+Write $p_\ell=p_\ell(M)$, $h_\ell=p_\ell(H)$, $l=\log\max(E,10^{-12})$, $d=1$ for Bedroom and $s=1$ at high noise. Our ten features are
+\begin{equation}
+ (d,s,ds,l,p_1-l,p_2-p_1,p_4-p_2,p_8-p_4,h_1,h_8-h_1).
+\end{equation}
+We standardize using the unweighted column means and population standard deviations of the calibration sample. With $z_i$ denoting these standardized features, fit an unpenalized intercept $\beta_0$ and slopes $\beta$ by
+\begin{equation}
+ \min_{\beta_0,\beta}\ \sum_i\frac{\omega_i}{\sum_k\omega_k}
+ (\beta_0+\beta^\top z_i-a_i^\star)^2+0.1\nn\beta^2.
+\end{equation}
+At inference we clip the fitted gain to $[-0.25,0.50]$. The fixed A1 solver uses pretrained networks with no additional fitting. We label this extension \emph{A1 + fit} because its regression uses clean targets during calibration. The CM4IR extension receives the same feature definitions, labels from its own outputs, penalty and bounds. A separate model is required for each branch because their detail directions differ.
+

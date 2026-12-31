@@ -1,0 +1,97 @@
+% 2
+\subsection{A Measurement Can Have Two Roles}
+In a few-step solver, a reading specifies the data constraint and shapes the history used to reach it. The two routes carry errors from the same source. A final update that appears to inject noise may cancel part of a previous error. Replacing the reading by a fresh one of equal quality can break that cancellation. The effect depends on the solver.
+
+A useful intervention therefore asks what happens when the two routes share their noise. We first derive an exact identity for this question. An earlier paired experiment motivates a change to the solver. For deployment we require a single reading. We preserve feedback in directions invisible to the measurement and mix estimates in the remaining directions. We call this fixed procedure A1 throughout.
+
+\Fig{main}{Two cases at $\sigma=0.025$ selected near the median change among the saved examples. A1 + fit changes the predicted detail magnitude before clipping. This repository edition shows only numerical evidence and diagrams.}
+\noindent On Cat 268, A1 improves PSNR by 0.230 dB over CM4IR, while fitting the detail gain adds only 0.005 dB. On Bedroom 61 the additional gain is 0.158 dB. The scores in Fig.~\ref{fig:main} alone cannot assign these changes to different parts of the reconstruction.
+
+\lead{Questions} Which feedback term can interact directly with the next reading? Does separating the update improve a tuned four-call baseline? When the separation costs detail, how much can one recover by changing only the magnitude of the model's own prediction? We treat the last question as a constrained estimation problem. A gain cannot supply an absent direction or freely change the spatial arrangement of a texture.
+\pg
+% 3
+\section{Relation to Earlier Restoration Methods}
+\lead{Learning a mapping} SRCNN~\cite{srcnn} estimates a high-resolution image from supervised examples. SRGAN~\cite{srgan} adds a discriminator and a feature loss to encourage realistic reconstructions. A change in the degradation process can affect both approaches. Our setting supplies the operator and noise level at test time. We distinguish a procedure using fixed pretrained networks from a subsequent scalar regression trained on reference images.
+
+\lead{Where data enter} DDRM~\cite{ddrm} conditions diffusion sampling in singular coordinates. DDNM~\cite{ddnm} uses the range and null spaces of a linear operator. Its noisy extension already scales the range correction according to the noise budget. Consequently, the decomposition and clipping a singular weight at one both have close precedents. Our question concerns the fate of the signed history term under this split, and a risk calculation for the detail that remains. Diffusion posterior sampling~\cite{dps} offers a different route through gradients of an approximate measurement likelihood.
+
+\lead{How much computation to spend} DPIR~\cite{dpir} decouples a data subproblem from a denoising network. DiffPIR~\cite{diffpir} brings diffusion priors to this framework. Consistency models~\cite{song} permit very short sampling trajectories. CM4IR~\cite{cm} combines a backprojection step with signed noise feedback. PnP-CM~\cite{pnp} uses an optimization scheme with a dual variable, momentum and artificial noise. We compare with the CM4IR time offsets for both LSUN categories. We separately examine PnP-CM where a matching face configuration is available.
+
+\lead{Noise and error} Work on colored renoising~\cite{fire} and injection of measurement information~\cite{inject} examines how observations enter generative restoration. We vary whether two uses of a reading share the same realization while keeping their individual noise laws fixed. The resulting contrast describes a property of the trajectory.
+
+\lead{What counts as recovered detail} Distortion, distributional realism and perceptual similarity are different criteria~\cite{blau,freirich}. Here LPIPS~\cite{lpips} compares two specific images in feature space. The null-space error compares them along directions selected by the sensor geometry. Neither directly measures naturalness to a human observer. A claim about one requires a separate test before extending it to another.
+\pg
+% 4
+\section{Measurement Geometry and Identifiability}
+We use signed RGB intensities, $n=3(256)^2$ and $r=3(64)^2$. Let $A\in\mathbb R^{r\times n}$ have full row rank. The observed vector is
+\begin{equation}
+ y=A\xt+2\sigma\varepsilon,\qquad \xt\in[-1,1]^n,\quad
+ \varepsilon\sim\mathcal N(0,I_r).
+\end{equation}
+The multiplier two expresses the unit-scale noise level in the signed coordinates of the consistency network. The linear operator preserves constants. The reading remains unclipped throughout inference.
+
+Write $A=USV^\top$ in thin form, $S=\diag(s_i)$, and define
+\begin{equation}
+ P=VV^\top=A^\dagger A,\quad Q=I-P,\quad
+ m=S^{-1}U^\top y,\quad q_i=2\sigma/s_i .
+\end{equation}
+In particular $m=V^\top\xt+D_q\epsilon$ with $D_q=\diag(q_i)$ and $\epsilon=U^\top\varepsilon$. The 12,288 coordinates in $P$ are measured. The other 184,320 are invisible to the sensor. This split depends on the sampling phase and the boundary convention. A Fourier threshold generally gives a different subspace.
+
+\subsection{A Limit on Detail Recovery}
+\lead{Lemma 1} Fix any nonzero $v\in\ker A$, an interior image $x_0$ and a sufficiently small $d>0$. The images $x_\pm=x_0\pm dv$ have the same observation law. For every estimator $F$ using the observation and independent randomness,
+\begin{equation}
+ \frac12\sum_{\nu\in\{+,-\}}\EE\nn{Q(F-x_\nu)}^2
+ =\EE\nn{Q(F-x_0)}^2+d^2\nn v^2.
+\end{equation}
+\textit{Proof.} Couple the observation noise and estimator randomness across the two images. Since $Av=0$, both yield the same input and output. Expanding the two squared distances cancels the terms linear in $d$.\hfill$\square$
+
+The harder of these two cases has expected null-space squared error at least $d^2\nn v^2$. The observation alone cannot certify which hidden texture was present. A population prior may still favor one direction. Later we estimate an average improvement conditional on observable features and make its dependence on the calibration population explicit.
+\pg
+% 5
+\section{Separating the Effects of Reusing a Reading}
+\subsection{Two Histories and Two Last Updates}
+Take two independent observations $y_a,y_b$ of one image. Fix the internal random fields across all trajectories. Index the reading used for the history by $i$ and that used by the final data step by $j$. Suppose the input to the last decoder can be written
+\begin{equation}
+ u_{ij}=H(y_i)+Ky_j+c_0 .
+\end{equation}
+The function $H$ may be nonlinear and may include multiple earlier calls. Only the final direct map $K$ must be common and linear. This intervention uses two readings for diagnosis. A reconstruction in the benchmark always receives one.
+
+For any loss or score $L$, define the paired contrast
+\begin{equation}
+ \mathcal C(L)=\tfrac12(L_{aa}+L_{bb}-L_{ab}-L_{ba}).
+\end{equation}
+Each reading occurs equally often in each role on both sides. Positive $\mathcal C(\mathrm{PSNR})$ favors reuse. For a loss, negative values favor reuse. Write $\ip ab_n=a^\top b/n$, $\nn a_n^2=\ip aa_n$. In this derivation $u,H,K,c_0$ and the target use one common scale.
+
+\lead{Proposition 1} With $h=(H(y_a)-H(y_b))/2$ and $b=K(y_a-y_b)/2$,
+\begin{equation}
+ \mathcal C\bigl(\nn{u_{ij}-\xt}_n^2\bigr)=4\ip hb_n .
+\end{equation}
+\textit{Proof.} Let $s_a=1$, $s_b=-1$. Each error is $m_0+s_i h+s_j b$ for the same center $m_0$. Averaging the two diagonal squares leaves $\nn{m_0}_n^2+\nn{h+b}_n^2$. The crossed pair gives $\nn{m_0}_n^2+\nn{h-b}_n^2$. Subtracting proves the identity.\hfill$\square$
+
+Two large inputs can have zero interaction if their differences are orthogonal. In a linear history $H(y)=Ly+c$ with noise covariance $\Sigma$, the expected contrast is $2\,\mathrm{tr}(L^\top K\Sigma)/n$. Indeed the half difference of two independent noise draws has covariance $\Sigma/2$. This trace can have either sign. A noise variance budget alone cannot predict it.
+
+\lead{Why a full crossover matters} Comparing only $L_{aa}$ with $L_{ab}$ gives an additional term $4\ip{m_0}{b}_n$. It can dominate even when the histories are identical. For example, let $h=0$ and $m_0=b\ne0$. The single comparison gives $4\nn b_n^2$, while the balanced interaction is zero. Including the other history removes this dependence on the arbitrary choice of which sensor draw came first. This argument requires a shared direct map and common internal randomness. Recomputing the history after the switch would change the estimand.
+\pg
+% 6
+\subsection{Which Term Can Reverse the Contrast?}
+Let $x_i,u_i$ be the penultimate prediction and its input in history $i$. Under unit backprojection, the final CM4IR input has the form
+\begin{equation}
+ Qx_i+\kappa(x_i-u_i)+A^\dagger y_j+c_0 .
+\end{equation}
+Here $\kappa$ is the signed feedback multiplier and $c_0$ the shared fresh field. The direct difference lies in $P$. Therefore only the measured part of $\kappa(x_i-u_i)$ contributes to its inner product with the history difference. Exchanging these measured terms between histories negates the input contrast. The center and the norm of the history difference are preserved by orthogonality.
+
+\lead{After decoding} Write the four decoded errors as $m'+s_i h'+s_j b'+s_is_j w'$. Taking the four signed averages identifies the coefficients. Expanding the squares gives $4\ip{h'}{b'}_n+4\ip{m'}{w'}_n$. A nonlinear map can introduce the second term. Even a linear map can reverse the first. The vectors $(1,2)$ and $(1,-1)$ have negative inner product, which becomes positive when both are multiplied by $\diag(2,1)$.
+
+\Tab{cross}{Earlier paired intervention on 32 CelebA-HQ images at $\sigma=0.050$. Input and output columns give $\mathcal C(\mse)$ in millionths of unit-scale MSE. The last column gives $\mathcal C(\mathrm{PSNR})$ in dB with image bootstrap intervals.}{
+\begin{tabular}{lrrr}
+\toprule
+Trajectory & Input & Output & Reuse effect (dB)\\\midrule
+CM4IR & $-3716.2$ & $-1700.8$ & $3.130\ [2.813,3.451]$\\
+Measured terms exchanged & $3716.3$ & $1737.4$ & $-3.212\ [-3.534,-2.891]$\\
+PnP-CM & $12.0$ & $12.2$ & $-0.029\ [-0.031,-0.026]$\\
+DPIR, four iterations & $116.5$ & $91.0$ & $-0.269\ [-0.298,-0.240]$\\
+\bottomrule\end{tabular}}
+\noindent Table~\ref{tab:cross} reanalyzes an earlier experiment of this project. Four images had a second draw, averaged within image. The signs after decoding are empirical. The large CM4IR contrast measures the cost of breaking a dependence inside a trajectory. It would be incorrect to report it as the improvement of a new solver. We use it to identify the term worth controlling with a single reading. The other solvers show why the same rule cannot be assumed to help every update.
+
+\lead{Magnitude of the nonlinear response} For the unmodified CM4IR intervention, the two terms of the decoded contrast contribute $-1097.7$ and $-603.1$ millionths of MSE. After exchanging measured feedback, they contribute $+1147.7$ and $+589.7$. Both terms change sign in the data. Neither change follows from orthogonality at the input alone. In particular, ignoring the output interaction term would miss about a third of the observed effect in this experiment.
+

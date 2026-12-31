@@ -1,0 +1,24 @@
+{
+ "lock": "b7656b398b68fad1c933e44e10c840522ff603713bf7e065b6189dc3e7a053da",
+ "dev_offsets": {
+  "25": {
+   "loop": 0.0,
+   "q_more": 0.0,
+   "local": 0.0,
+   "free": 0.0,
+   "norm": 0.0,
+   "texture": 0.0,
+   "accuracy": 0.0
+  },
+  "50": {
+   "loop": 0.0,
+   "q_more": 0.0,
+   "local": 0.0,
+   "free": 0.0,
+   "norm": 0.0,
+   "texture": 0.0,
+   "accuracy": 0.0
+  }
+ },
+ "utc": "2026-12-29T23:07:46.529014+00:00"
+}

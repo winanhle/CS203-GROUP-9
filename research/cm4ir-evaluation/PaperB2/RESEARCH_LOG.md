@@ -1,0 +1,10 @@
+# Nhật ký bằng chứng · 29/12/2026
+
+1. **Kế thừa.** Bộ kiểm kê lịch sử ghi trong reuse/history.json có 28.997 mục lập chỉ mục, 19.191 tệp văn bản có nội dung phân biệt và trạng thái đối chiếu bản nén. Số mục này gồm mã, cấu hình, tài liệu, dữ liệu và bản sao. Chúng không đại diện cho số nghiên cứu. Giữ nguyên kho binokt2, bản lưu trước, các toán tử đã sửa, cấu hình và kết quả 3.024 can thiệp Stage 1. Lịch sử giúp chọn câu hỏi, không góp quan sát vào kiểm định mới.
+2. **Phát triển.** DEVELOPMENT.md và records/dev_lock.json cố định 9 ảnh đã biết, 3 lần lặp, 2 toán tử và 3 bộ giải. Tạo nhiễu mới. Cả 6 phép đối chiếu đường suy luận chuẩn đều có sai khác bằng 0. Cổng sang xác nhận đạt với CM4IR trên SR.
+3. **Khóa và mở mẫu.** CONFIRMATION.md, records/release_plan.json và từng cờ trong records/release lưu trước lúc sử dụng ảnh tương ứng. Kiểm tra dấu vân tay ảnh xong mới khóa 32 vị trí trong records/confirm_lock.json. Thứ tự chọn được xác định từ chỉ số, không dùng điểm.
+4. **Sửa mã.** Phát hiện sai số hệ số ở phép hoán đổi trong ca đầu. Ghi AMENDMENT.md và records/amendment.json. Giữ source/confirm.py cùng khóa ban đầu. Kết quả được tạo bằng source/run_confirm.py. Không thay giao thức hay đổi mẫu.
+5. **Xác nhận.** Đủ 144 bản ghi, 252 phép so sánh bốn ô. Chỉ có 32 đơn vị ảnh. Sau khi gộp các lần lặp, 20.000 mẫu bootstrap theo ảnh cho kết quả ở analysis/decision.json. Cả hai điều kiện chính và bảy điều kiện phụ qua ngưỡng riêng đã định.
+6. **Thử giới hạn.** Trong khi chạy xác nhận, nhóm ghi riêng ROTATION.md trước phép thử trên sáu ảnh phát triển khác. Kiểm tra nội suy ở σ = 0,025 và thay cường độ bước cuối. Giữ cả kết quả âm.
+7. **Hậu nghiệm.** Từ những tệp đã lưu, kiểm tra luật theo hệ số cuối, tổng hai tương tác sau đổi và khoảng chính xác khi thay đổi ảnh chuẩn. Không thêm lượt chạy mạng. Xem analysis/independent_check.json, target_pairs.csv và target_summary.json.
+8. **Đóng gói.** Tệp nguồn LaTeX, ảnh minh họa thiết kế, biểu đồ từng ảnh, bảng, mã và dữ liệu vô hướng đi cùng bản thảo. SHA256SUMS kiểm chứng tính toàn vẹn của bản xuất. Mã băm nội bộ không phải dấu thời gian đăng ký độc lập.

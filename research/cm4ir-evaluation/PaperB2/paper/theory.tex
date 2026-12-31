@@ -1,0 +1,89 @@
+\next{PAIRED IDENTIFICATION}{2 \quad Separating history from a new observation}
+Let $y_i=Ax_*+e_i$ for $i\in\{a,b\}$, with fixed clean image $x_*$ and independent zero-mean sensor errors of equal law. Condition on the solver's internal random fields. Write $u_{ij}$ for the input to its final neural call and $z_{ij}=D(u_{ij})$ for the output. The first three calls use $y_i$ throughout and the last data update uses $y_j$. Earlier nonlinearities and all persistent variables are included in the history.
+
+For $n$ image entries, use $\ip{x}{y}=x^\top y/n$ and $\norm{x}^2=\ip{x}{x}$. All reported errors use intensities in $[0,1]$ as the reference scale. Intermediate inputs need not lie in that interval. For any four losses define
+\[
+ \mathcal C(L)=\tfrac12(L_{aa}+L_{bb}-L_{ab}-L_{ba}).
+\]
+Define $\Cin$ and $\Cout$ by applying $\mathcal C$ to squared distances from $x_*$ before and after $D$. A negative value favors reuse. We separately report $\Delta_{\rm dB}=\mathcal C(\mathrm{PSNR})$, where positive favors reuse. Their signs need not be opposite since averaging and taking a logarithm need not commute.
+
+\subt{Proposition 1 \quad Exact finite-pair identification}
+Assume $u_{ij}=H(y_i)+K y_j+c$ for a common linear final lift $K$. Let $h=(H(y_a)-H(y_b))/2$ and $b=K(y_a-y_b)/2$. Then
+\begin{equation}
+ \boxed{\Cin=4\ip{h}{b}},\qquad
+ \E\Cin=2\E\ip{H(y)}{Ke}.
+\end{equation}
+The second formula assumes finite second moments. The first holds pointwise for arbitrary readings and requires no target or distributional assumption.
+
+\textit{Proof.} Write $u_{ij}-x_*=m+s_i h+s_j b$ with $m$ the four-cell mean error and $(s_a,s_b)=(1,-1)$. The diagonal mean squared error is $\norm{m}^2+\norm{h+b}^2$. Crossing replaces $h+b$ by $h-b$. Subtract. In expectation the two terms involving independent copies vanish by independence and centering. $\square$
+
+The contrast removes both marginal energies and the common bias. A large input motion can have zero effect on this contrast if the two paths are orthogonal. Equally sized histories can yield opposite signs. For a linear history $H(y)=Ly+d$ with noise covariance $\Sigma$, the population quantity reduces to $2\,\mathrm{tr}(L^\top K\Sigma)/n$.
+
+\subt{Why the input result can fail after decoding}
+Expand the four final errors uniquely as $m'+s_i h'+s_j b'+s_is_j w'$. The coefficients are signed four-cell averages, e.g.\ $w'=(z_{aa}-z_{ab}-z_{ba}+z_{bb})/4$. Squaring gives
+\begin{equation}
+ \Cout=4\ip{h'}{b'}+4\ip{m'}{w'}.
+\end{equation}
+An affine decoder sets $w'=0$ but can still change the sign. For $h=(1,2)$, $b=(1,-1)$, their dot product is negative, yet after applying $\mathrm{diag}(2,1)$ to both it is positive. Sign transfer to reconstruction is thus a testable prediction. The second term additionally measures the contribution of a nonadditive output response.
+
+\subt{Connection to correlation derivatives}
+For Gaussian noise with covariance $\sigma^2 I$ and a sufficiently smooth history with integrable derivatives, Gaussian integration by parts gives $\E\Cin=2\sigma^2\E\,\mathrm{tr}(K^\top J_H)/n$. Indeed, apply the scalar identity $\E[e_i f(e)]=\sigma^2\E[\partial_i f(e)]$ to each component of $K^\top H$. This is related to Gaussian covariance differentiation [9]. Equation (1) avoids differentiating the solver and also holds outside the Gaussian setting.
+
+\next{SOLVER MECHANISMS}{3 \quad Which part of the state determines the sign?}
+Denote the half-differences of the third neural input and output by $v$ and $d$. Let $\delta=(y_a-y_b)/2$ and let $P=A^\dagger A$ be the orthogonal projector onto the row space. All equations below suppress constants shared between the two histories. We use the actual update equations in the evaluated implementations.
+
+\subt{3.1 \quad Signed feedback in CM4IR}
+Write $B_\beta=A^\top(AA^\top+\beta I)^{-1}$, $g$ for the last gain and $\kappa=\sqrt{1-\eta^2}\,t_4/t_3$ for the inherited coefficient. For full row rank and $\beta=0$, $B_0=A^\dagger$. The last update adds a backprojection to the prediction and reuses a signed estimate of its noise [1]. Consequently
+\begin{equation}
+ h=(I-g B_\beta A)d+\kappa(d-v),\qquad b=g B_\beta\delta.
+\end{equation}
+With unit gain and an exact pseudoinverse, $(I-P)d$ is orthogonal to $b$. Hence $\Cin=4\kappa\ip{P(d-v)}{b}$. The scalar gain and noise level alone do not determine its sign.
+
+\textbf{Proposition 2 (exchange test).} Exchange only the two measured feedback vectors, holding both null components and the two final observations in place. At $g=1,\beta=0$ this negates $\Cin$ exactly. The four inputs retain their center. Each of the two paths $h,b$ retains its energy and the magnitudes of its right singular coordinates.
+
+\textit{Proof.} Write $h=q+r$ with $q=(I-P)h$ and $r=\kappa P(d-v)$. Exchange changes $h$ to $q-r$. Since $q$ is orthogonal to $b$ and $r$, the dot product with $b$ changes sign and $\norm{h}$ stays fixed. In right singular coordinates the row coefficients change sign and the null coefficients stay fixed. The direct path is unchanged. $\square$
+
+Away from unit projection the sum of the original and exchanged contrasts is $8\ip{(I-gB_\beta A)d}{b}$ under the same row exchange. This term is a specific reason to treat regularized blur separately. No output sign identity is assumed.
+
+\subt{3.2 \quad Proximal updates with and without a dual variable}
+Put $M=\lambda(A^\top A+\lambda I)^{-1}$, $K=(A^\top A+\lambda I)^{-1}A^\top$. In PnP-CM [2], let $\xi,\nu$ be half-differences in extrapolated primal and dual variables. Subtracting the regularized least-squares steps and adding the dual give
+\begin{equation}
+ h=M\xi+(I-M)\nu,\qquad b=K\delta.
+\end{equation}
+The corresponding four-call DPIR control [3] uses $h=Md$ with no dual term. These formulas permit positive alignment but do not guarantee it. In particular, momentum and a nonmonotone response can reverse alignment. In all three solvers we check closure by comparing the computed history to the observed input half-difference.
+
+\subt{3.3 \quad A diagnostic for mixing after the last call}
+Under Proposition 2 write the decoded loss as $F(s,t,u)=\norm{D(c_0+s q+t r+u b)-x_*}^2$ for center $c_0$ and signs $s,t,u$. The native design ties $t=s$, while exchange sets $t=-s$. Expanding both contrasts gives
+\[
+ \Cout+C_{\rm flip}=\tfrac12\sum_{s,t,u=\pm1}suF(s,t,u),\qquad
+ \Cout-C_{\rm flip}=\tfrac12\sum_{s,t,u=\pm1}tuF(s,t,u).
+\]
+Their sum isolates the interaction of the null component with the read, averaged over row signs. It vanishes for a loss separable across row and null coordinates. If the continuous extension has $|\partial_s\partial_u F|\le B$ throughout both squares at $t=\pm1$, integrating the mixed derivative gives $|\Cout+C_{\rm flip}|\le4B$. Thus $4B<|\Cout|$ suffices for sign reversal. The finite identity requires no smoothness.
+
+\next{PREDICTIONS AND LIMITS}{4 \quad Two tests beyond the raw crossover}
+\subt{4.1 \quad Matching the perturbation seen by the network}
+Use one fixed prefix through call two. Introduce $\pm v$ directly into the third data step and propagate the change through all state variables. Add an independent choice of the same $\pm v$ at the fourth data step. Both steps are centered on their ordinary updates using $y_a$. This experiment equalizes the direct displacements in image coordinates. It is an artificial intervention because the required measurement perturbations can differ across steps.
+
+For SR choose $Pv=v$ and set $r=\ip{d}{v}/\norm{v}^2$, the signed secant response of call three. Equation (3) with $b=v$ gives
+\begin{equation}
+ \frac{\Cin}{4\norm{v}^2}=(1-g+\kappa)r-\kappa .
+\end{equation}
+At $g=1$ any directional response below one suffices for cancellation. No differentiability, Gaussian assumption or bound in unrelated directions is needed. For PnP-CM the perturbation enters both primal and dual updates, giving $\xi=(1+\mu)d$, $\nu=(1+\mu)(v-d)$ with $\mu$ the third momentum coefficient. Thus
+\[
+ \frac{\Cin}{4(1+\mu)}=\ip{v}{(2M-I)d}+\ip{v}{(I-M)v}.
+\]
+In a singular band with $Mv=mv$, the normalized coefficient after dividing again by $\norm v^2$ is $(1-m)(1-r)+mr$. This is positive for $0<r<1$, $0<m<1$. The DPIR coefficient is $mr$. These sufficient conditions explain how a common contractive response can produce opposite signs. The broadband experiment evaluates the exact inner products and does not assume that its probe occupies a single band.
+
+\subt{4.2 \quad An exact finite-sample interpolation test}
+For each prefix $i$, replace the last error by $\rho e_i \pm \sqrt{1-\rho^2}\,e_j$, $j\ne i$. Average squared error over both prefixes and both signs to obtain $R(\rho)$. For independent Gaussian errors, every final read has the same marginal distribution for all $\rho$.
+
+\textbf{Proposition 3.} With a fixed history and linear direct lift, for each realized pair
+\begin{equation}
+ R_{\rm in}(\rho)=(1-\rho)R_{\rm in}(0)+\rho R_{\rm in}(1).
+\end{equation}
+\textit{Proof.} Put $q_i=H(y_i)+KAx_*+c-x_*$. Averaging over the two signs gives $\norm{q_i+\rho Ke_i}^2+(1-\rho^2)\norm{Ke_j}^2$. The quadratic coefficients cancel upon averaging over the two prefixes. This proves (6), even for non-Gaussian fixed pairs. $\square$
+
+The endpoint at zero includes both signs, so its realized error can differ from the ordinary crossed error. After decoding we test a prespecified 10\% relative tolerance at $\rho=1/2$. A failure quantifies the limitation of extrapolating an affine data-step result through the neural map.
+
+\subt{Why this test is stronger than a sign check}
+Even a linear decoder with fixed weights preserves the chord since it simply replaces $K$ and the histories by their images. An arbitrary nonlinear decoder does not. For one coordinate, take $D(u)=u^2$, target zero, no history, $K=1$, $e_a=1$ and $e_b=0$. Then $R_{\rm out}(\rho)=[\rho^4+(1-\rho^2)^2]/2$. Both endpoints equal $1/2$ but the midpoint is $5/16$. There is no general relative error bound from (6) alone.

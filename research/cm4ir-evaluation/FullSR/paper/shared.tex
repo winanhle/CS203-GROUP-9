@@ -1,0 +1,33 @@
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\usepackage[unicode,hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\\{ }}
+\newcommand{\groupauthors}{%
+\author{Lê Quỳnh Anh\inst{1,2} \and Lê Quang Nguyên Phúc\inst{1,2} \and Lê Trần Hoàng Long\inst{1,2}}
+\authorrunning{L. Q. Anh et al.}
+\institute{Faculty of Information Technology, University of Science, Ho Chi Minh City, Vietnam \and Vietnam National University, Ho Chi Minh City, Vietnam}}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4.7pt}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\makeatletter
+\newcommand{\Fig}[3][1]{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{figure}\centering\includegraphics[width=#1\linewidth]{fig/#2.pdf}\caption{#3}\label{fig:#2}\end{minipage}\par\medskip}
+\newcommand{\Tab}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\caption{#2}\label{tab:#1}\centering\small #3\end{minipage}\par\medskip}
+\makeatother
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\bt}[1]{\textbf{#1}}
+\newcommand{\ru}[1]{\underline{#1}}
+\newcommand{\mse}{\operatorname{MSE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\sd}{\sigma}
+\newcommand{\xt}{x_\star}
+\newcommand{\ps}{\Delta\mathrm{PSNR}}
+\newcommand{\lp}{\Delta\mathrm{LPIPS}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\hrulethin}{\par\smallskip\noindent\rule{\linewidth}{0.35pt}\par\smallskip}
+\newcommand{\pg}{\clearpage}
+

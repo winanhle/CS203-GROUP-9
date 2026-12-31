@@ -1,0 +1,264 @@
+% 14
+\pg
+\section{Experimental Design}
+\subsection{Accounting for Every Image}
+Our main benchmark uses the Cat and Bedroom validation sets distributed for CM4IR~\cite{cm,lsun}. We verify the file digests against the local manifests, convert to RGB and take a $256\times256$ center crop. The 600 manifest RGB digests are distinct across the two domains. An exact check cannot rule out visually similar scenes or overlap with prior training.
+
+\Tab{ledger}{Disjoint LSUN positions by role. Each contributes one paired first draw at each of two noise levels. The two rightmost columns count images and observations respectively.}{
+\begin{tabular}{lrrrr}
+\toprule
+Role&Cat&Bedroom&Images&Observations\\\midrule
+Initial solver evaluation&16&16&32&64\\
+Matched ablations&32&32&64&128\\
+Amplitude calibration&32&32&64&128\\
+Historical development&0&6&6&12\\
+Additional comparison&220&214&434&868\\\midrule
+Complete benchmark&300&300&600&1,200\\\bottomrule
+\end{tabular}}
+\noindent We distinguish two estimands. The first describes fixed A1 and the published-offset comparator on all available benchmark images. It includes images seen in development. The second measures performance on the 434 positions beyond the earlier panels and development set. It is our primary comparison. These positions are additional to this evaluation, without a claim that no earlier project or pretraining pipeline has ever encountered them.
+
+We reused the 320 earlier paired observations without selecting favorable runs. We computed 880 missing observations, with the twelve historical bedroom cases last. Four parity checks, one archived case per domain and noise combination, reproduced the stored PSNR and LPIPS of both base solvers and their fixed detail variants. They add no observations to Table~\ref{tab:ledger}.
+
+\lead{Separation of decisions} A1 was chosen before the additional evaluation. The 64 calibration images were used to fit gain predictors before the new comparisons. They never contribute to reported out-of-calibration performance. We reserve the word \emph{complete} for the two fixed base solvers. Face experiments have their own cohorts and never contribute to the LSUN average.
+\pg
+% 15
+\subsection{Endpoints and Decision Rules}
+We simulate the same Gaussian field at both noise scales within an image, scaled to the desired standard deviation. Methods share the observation and artificial fields at corresponding slots. This reduces variation in paired contrasts. Since the two scales are dependent, resampling individual observations would give misleading uncertainty.
+
+For a score $S$, define $d_{i,s}=S(\hat x_{i,s})-S(x^{\rm ref}_{i,s})$, where the superscript denotes a comparator reconstruction. Both scores use the same clean image. The primary estimate is
+\begin{equation}
+ \widehat\Delta=\frac12\sum_{t\in\{\mathrm{Cat},\mathrm{Bedroom}\}}
+ \frac{1}{n_t}\sum_{i\in t}\frac{d_{i,.025}+d_{i,.050}}{2}.
+\end{equation}
+This weights categories equally even when $n_t$ differs. We draw 20,000 paired image bootstrap samples within each domain, preserving both noise conditions and all methods. We report the 2.5th and 97.5th percentiles. These intervals describe variation over sampled images under the observed protocol. They exclude retraining, choosing a different checkpoint, and repeated random fields for a fixed scene.
+
+\lead{Primary comparison} For A1 minus CM4IR on the additional sample, we require a positive lower PSNR endpoint and a negative upper LPIPS endpoint. We separately compare the gain with 0.1 dB as a practical reference selected for this study. It is not a universal visibility threshold.
+
+\lead{Secondary comparison} Conditional on passing the primary check, we compare A1 + fit with A1 plus the fitted cell constants. We require a positive lower PSNR endpoint and an upper LPIPS endpoint below $+0.001$. This margin allows a small loss. Passing it does not imply improvement in LPIPS. The dated analysis plan and code digests are local records without independent preregistration.
+
+\lead{Scoring} We use unit-scale RGB PSNR, valid-window SSIM~\cite{ssim} and VGG-LPIPS~\cite{lpips}. All are computed before display quantization. We also measure projections of the reconstruction error and the residuals to both clean and noisy low-resolution images. Other intervals, subgroup comparisons and later feature ablations are descriptive. We do not treat their extrema as new primary results.
+\pg
+% 16
+\section{Results on the Complete Benchmark}
+\Tab{replication}{Check against CM4IR Tables 2 and 3~\cite{cm}. Published values are rounded reference points. Local and A1 columns use the same draws and scoring code. Entries are PSNR in dB and LPIPS.}{
+\begin{tabular}{llrrr}
+\toprule
+Domain&$\sigma$&Published CM4IR&Local CM4IR&A1\\\midrule
+Cat&.025&27.18 / .328&27.179 / .3266&27.455 / .2998\\
+Cat&.050&26.53 / .349&26.537 / .3494&26.573 / .3429\\
+Bedroom&.025&26.14 / .295&26.132 / .2956&26.165 / .2816\\
+Bedroom&.050&25.60 / .320&25.590 / .3207&25.536 / .3189\\\bottomrule
+\end{tabular}}
+\noindent The local CM4IR means differ from the published values by at most 0.011 dB and 0.0014 LPIPS, using the displayed reference precision. This agreement is a useful check on scaling and operator choice. The original random fields are unavailable to us. All paired effects use our own local CM4IR outputs.
+
+\subsection{A Modest Gain With a Clear Exception}
+Over 600 images, the fixed method moves mean PSNR from 26.359 to 26.432 dB. The mean paired difference is $+0.0726$ dB $[0.0569,0.0880]$. LPIPS moves from 0.3231 to 0.3108, a change of $-0.01229$ $[-0.01342,-0.01119]$. SSIM rises from 0.7545 to 0.7599.
+
+Of 600 images, 422 gain PSNR, 526 improve LPIPS, and 397 improve both after averaging the two levels. The 49 images that worsen on both metrics are important for interpreting the mean. The pooled image median is $+0.086$ dB. The fifth and ninety-fifth percentiles are $-0.286$ and $+0.374$ dB.
+
+\lead{Noise dependence} The mean Cat change is $+0.156$ dB, compared with $-0.010$ dB on Bedroom. At lower noise, both categories gain PSNR. At higher noise, the Cat advantage contracts to 0.035 dB while Bedroom loses 0.054 dB $[-0.069,-0.040]$. In the latter condition, 110 of the 300 bedrooms worsen on both metrics and 86 improve on both. An average LPIPS gain in this cell cannot guarantee a favorable result for a particular room.
+\pg
+% 17
+\section{The Additional Comparison}
+\subsection{Primary Outcome}
+On the 434 images outside the three earlier LSUN panels and the development set, A1 improves PSNR by $0.0673$ dB $[0.0490,0.0850]$ and changes LPIPS by $-0.01227$ $[-0.01360,-0.01098]$. Both planned directions hold. The upper PSNR endpoint falls short of the separate 0.1 dB reference. The SSIM change is $+0.00548$ $[0.00487,0.00613]$.
+
+\Fig{effects}{A1 minus CM4IR on 220 additional cats and 214 additional bedrooms. Bars are paired 95\% bootstrap intervals. The diamond averages the noise levels within image and gives the two domains equal weight.}
+
+\Tab{additional}{Scores on the additional sample. The last two columns count images where both PSNR and LPIPS favor A1 or both favor CM4IR. The remaining images have discordant or tied metrics.}{
+\begin{tabular}{lrrrr}
+\toprule
+Condition&$\ps$ (dB)&$\lp$&A1 wins both&CM4IR wins both\\\midrule
+Cat .025&$+.2608$&$-.02737$&195&3\\
+Cat .050&$+.0332$&$-.00684$&125&21\\
+Bedroom .025&$+.0316$&$-.01326$&127&15\\
+Bedroom .050&$-.0563$&$-.00160$&59&81\\\midrule
+Both levels per image&$+.0673$&$-.01227$&287&34\\\bottomrule
+\end{tabular}}
+\noindent The PSNR advantage falls by 0.158 dB as noise increases. A paired interval places this change between 0.141 and 0.175 dB. At high noise the mean effect is $-0.0115$ dB $[-0.0243,0.0007]$. The time schedules change with noise, so this interaction concerns the complete configurations.
+\pg
+% 18
+\subsection{The Measured and Missing Components Move Apart}
+We compute $e=(\hat x-\xt)/2$ after clipping and project it using the same operator as in reconstruction. Orthogonality gives $\nn e_n^2=\nn{Pe}_n^2+\nn{Qe}_n^2$. We divide both terms by the total image dimension so they are additive. Dividing each term by its own subspace dimension would answer a different question.
+
+\Fig{parts}{Change in MSE from CM4IR to A1 on the additional sample. Negative values indicate improvement. The measured contribution decreases in every cell. The null-space contribution increases in every cell.}
+\Tab{error}{Mean differences in unit-scale MSE multiplied by $10^6$. The last column reports mean per-image PSNR change. Rounding precedes display only.}{
+\begin{tabular}{lrrrr}
+\toprule
+Condition&Measured&Null space&Total&dB\\\midrule
+Cat .025&$-85.4$&$+20.2$&$-65.2$&$+.261$\\
+Cat .050&$-36.6$&$+38.9$&$+2.3$&$+.033$\\
+Bedroom .025&$-83.1$&$+83.8$&$+0.7$&$+.032$\\
+Bedroom .050&$-42.9$&$+90.1$&$+47.2$&$-.056$\\\midrule
+Equal domains&$-62.0$&$+58.2$&$-3.7$&$+.067$\\\bottomrule
+\end{tabular}}
+\noindent About 94\% of the mean measured reduction is offset by additional null-space error. On high-noise bedrooms this loss exceeds twice the measured saving. These are component differences between two entire solvers. They do not establish that a particular feedback channel caused the loss.
+
+Two rows have higher mean MSE and higher mean PSNR. A mean of logarithmic ratios weights fractional changes differently from an arithmetic mean of squared errors. Appendix~\ref{app:aggregation} gives an exact reconciliation.
+\pg
+% 19
+\subsection{What Can Be Attributed to a Single Change?}
+\Tab{matched}{Matched 64-image panel. Each contrast is A1 minus the indicated control with the same three CM time slots, DRUNet and final weight. Entries are paired changes with 95\% image intervals.}{
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrr}
+\toprule
+Control & $\ps$ (dB)&$\lp$\\\midrule
+Shortened CM4IR&$+.2372\ [.1941,.2950]$&$-.02931\ [-.03504,-.02440]$\\
+Restore measured term&$+.0115\ [.0055,.0188]$&$-.01971\ [-.02355,-.01625]$\\
+Reverse measured term&$+.8510\ [.6876,1.0411]$&$-.07683\ [-.08787,-.06650]$\\
+Common weight&$-.0025\ [-.0044,-.0005]$&$+.00115\ [.00077,.00155]$\\\bottomrule
+\end{tabular}}
+\noindent The shortened control starts from $A^\dagger y+t_2\xi_2$, uses the conventional backprojection at slots three and four and shares the terminal correction. Both metrics favor A1 on all 64 images. This contrast bundles initialization and recurrence. The much smaller effect against the full tuned comparator is the relevant baseline for performance.
+
+\lead{A last-call intervention} For the next two controls we reuse the first two predictions and change only the final input by adding or subtracting $p=\kappa_4 P(x_3-u_3)$. Before decoding, the average of the squared errors at $u_4+p$ and $u_4-p$ exceeds the center error by $\nn p^2$ on the signed scale. This equality follows by cancellation of the cross terms. After decoding, the two signs behave quite differently. Retaining the familiar sign costs only 0.012 dB on average. Treating the reversed sign as the sole control would overstate the case for removing feedback.
+
+\lead{The weight constraint} The single-weight variant uses $g=\min(1,t/\bar q)$ with $\bar q$ the mean of the directional standard deviations. It improves PSNR by 0.0025 dB and LPIPS by 0.00115 relative to A1. This empirical result limits what we can claim for Proposition 2.
+
+\lead{Endpoint alone} Across the 434 additional images, the correction relative to the raw prediction gains 0.0520 dB $[0.0483,0.0559]$. Mean LPIPS rises by 0.00084 $[0.00045,0.00123]$. The correction helps distortion while slightly increasing feature distance.
+
+\lead{A direct test of the mechanism} We repeated the balanced reading swap on 16 cats and 16 bedrooms using fresh noise, before DRUNet correction or gain fitting. At $\sigma=.025$, the mean PSNR contrast for reuse was $+0.541$ dB for tuned CM4IR and $-0.017$ dB for A1. At $\sigma=.050$ it was $+2.900$ and $-0.240$ dB, respectively. In all 64 pairs the output MSE interaction reversed sign and shrank in magnitude. The mean magnitude fell from 1399.7 to 84.1 millionths, a reduction of 1315.6 $[1248.2,1380.7]$ using paired image resampling. Appendix~\ref{app:swap} details this exploratory check.
+\pg
+% 20
+\section{Can a Scalar Recover Some of the Lost Detail?}
+\Tab{gain}{Additional images only. A constant gain of 0.15 is shared across cells. Cell and fit use the same calibration panel. Each solver has its own fitted coefficients. The best value in each block is bold.}{
+\begin{tabular}{lrrr}
+\toprule
+Procedure&PSNR (dB) $\uparrow$&LPIPS $\downarrow$&SSIM $\uparrow$\\\midrule
+CM4IR&26.2955&.32324&\bt{.75348}\\
+CM4IR + 0.15&26.3178&.32177&.75269\\
+CM4IR + cell&26.3225&.32089&.75207\\
+CM4IR + fit&\bt{26.3273}&\bt{.32077}&.75205\\\midrule
+A1&26.3628&.31098&\bt{.75897}\\
+A1 + 0.15&26.3902&.30812&.75794\\
+A1 + cell&26.4007&\bt{.30668}&.75672\\
+A1 + fit&\bt{26.4140}&.30677&.75690\\\bottomrule
+\end{tabular}}
+\subsection{Planned Comparison Against Cell Constants}
+The gain predictor adds $0.01329$ dB $[0.00979,0.01699]$ over the cell predictor on A1. Its LPIPS change is $+0.000084$ $[-0.000147,0.000316]$. The PSNR lower endpoint is positive and the LPIPS upper endpoint is below $+0.001$. This meets the second decision rule. The LPIPS interval includes zero, and the cell rule has a slightly better point estimate.
+
+The fitted rule gains $0.05122$ dB over uncalibrated A1. The interval is $[0.04456,0.05823]$ dB. LPIPS decreases by $0.00421$, with a reduction interval of $[0.00377,0.00465]$. A cell constant accounts for $0.03793$ dB, roughly 74\% of this PSNR increment. The regression improves PSNR on 279 of 434 images compared with the cell rule. Only 139 improve both scores and 76 worsen on both.
+
+\lead{Structural similarity} Fitting lowers SSIM relative to A1. The average decrease is 0.00207, with an interval of $[0.00182,0.00232]$. The calibration loss favors squared fidelity. The evidence supports a small improvement in the specified target, with a tradeoff in structural similarity. It cannot establish that more users would prefer the result.
+\pg
+% 21
+\subsection{Giving Both Solvers the Same Opportunity}
+A comparison with a fixed generator can combine the benefit of a different trajectory with the benefit of a learned postprocessing rule. To separate them, we fit a second predictor using the CM4IR detail direction and the same 64 calibration images. Neither branch receives a new network call.
+
+\Tab{sym}{Fitted A1 versus unmodified and independently fitted CM4IR. Each row uses identical observations. The last columns subtract the two fitted methods, A1 minus CM4IR.}{
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+&\multicolumn{3}{c}{PSNR (dB)}&\multicolumn{2}{c}{Both fitted}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Condition&CM4IR&CM4IR + fit&A1 + fit&$\ps$&$\lp$\\\midrule
+Cat .025&27.020&27.044&27.321&$+.277$&$-.02877$\\
+Cat .050&26.393&26.425&26.453&$+.028$&$-.00979$\\
+Bedroom .025&26.159&26.174&26.267&$+.093$&$-.01614$\\
+Bedroom .050&25.609&25.666&25.616&$-.050$&$-.00129$\\\midrule
+Mean&26.295&26.327&26.414&$+.087$&$-.01400$\\\bottomrule
+\end{tabular}}
+\noindent Against unmodified CM4IR, A1 + fit gains 0.1186 dB $[0.1034,0.1336]$ and changes LPIPS by $-0.01648$ $[-0.01780,-0.01519]$. Both metrics improve on 333 images. Against CM4IR + fit, the gain is 0.0868 dB $[0.0678,0.1056]$ and the LPIPS change is $-0.01400$ $[-0.01544,-0.01263]$. Both improve on 305 images. We regard these as descriptive contrasts.
+
+\lead{A condition that resists the change} On bedrooms at $\sigma=0.050$, fitted A1 approaches unmodified CM4IR with a difference of $+0.0064$ dB $[-0.0078,0.0203]$. The alternative solver also benefits from fitting. Its calibrated version leads by 0.0504 dB $[0.0321,0.0692]$. The cell remains difficult even though fitted A1 has slightly lower LPIPS.
+
+\lead{Residual gap} Measured MSE falls by $62.4\times10^{-6}$ when comparing the two fitted methods. Null-space MSE rises by $47.9\times10^{-6}$. Calibrating detail recovers some of A1's own loss without eliminating the underlying difference in detail accuracy.
+
+\lead{An alternative explanation} Comparing calibrated A1 only with unmodified CM4IR would assign the entire difference to one approach. The scalar rule improves CM4IR itself by 0.0318 dB $[0.0250,0.0390]$. The same reference images therefore support a portable calibration idea, although they yield different fitted coefficients for each trajectory. Comparing the fitted models gives a more demanding test of the remaining difference.
+\pg
+% 22
+\subsection{How Much Does the Image Determine the Gain?}
+We recompute the preclip quadratic on the 868 additional observations. This permits further feature ablations with no change to the trajectories. These analyses were added after seeing the primary results. They cannot supply postclip LPIPS scores for unrendered alternatives.
+
+\Tab{features}{Mean relative preclip MSE change in percent, compared with zero extra gain on the indicated branch. More negative values are better. The last two rows use test references and serve as diagnostics only.}{
+\begin{tabular}{lrr}
+\toprule
+Rule&A1&CM4IR\\\midrule
+Constant 0.15&$-.6197$&$-.4935$\\
+Four calibration constants&$-.8370$&$-.5840$\\
+Domain, noise and interaction only&$-.8340$&$-.5836$\\
+Those three features plus log energy&$-1.1032$&$-.6639$\\
+First eight features&$-1.1061$&$-.7246$\\
+All ten features&$-1.1075$&$-.6697$\\
+Expected within-cell reassignment&$-.6351$&$-.4317$\\\midrule
+Best test constant in each cell&$-.8451$&$-.5903$\\
+Best bounded gain per test case&$-1.3884$&$-1.1003$\\\bottomrule
+\end{tabular}}
+\noindent Log energy captures most of the benefit beyond cell identity. Including all measurement moments changes the A1 figure by only 0.0043 percentage points relative to the energy model. On CM4IR, dropping the two chromatic features gives a better point estimate. We retain the original fitted model for all planned comparisons.
+
+\lead{Breaking correspondence} Assigning the same predicted gains uniformly at random within a domain and noise cell preserves their marginal distribution. For A1 the expected advantage relative to zero gain contracts from 1.1075\% to 0.6351\%. This change of 0.4724 percentage points is greater than the improvement over the fitted cell constant. A shuffled rule also pays a variance cost. Appendix~\ref{app:permutation} separates these effects exactly.
+
+The reference-informed best constant is stronger than any fixed within-cell action under this loss. The full predictor improves on its average. This provides evidence of useful image dependence even though a much smaller feature set may suffice.
+\pg
+% 23
+\section{Computation and Comparison With Simpler Methods}
+\Tab{time}{Resident execution on an RTX 4050 Laptop GPU. All scores use the additional sample. Timings are medians with interquartile ranges over 868 observations in milliseconds. A dash indicates an untimed method.}{
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrl}
+\toprule
+Method&PSNR&LPIPS&SSIM&Time (ms)\\\midrule
+Bicubic&24.146&.4923&.6095&---\\
+DRUNet then bicubic&25.309&.3670&.7232&---\\
+DPIR, four iterations&25.974&.3626&.7494&126 [124,128]\\
+CM4IR&26.295&.3232&.7535&804 [802,814]\\
+A1&26.363&.3110&.7590&606 [605,613]\\
+CM4IR + fit&26.327&.3208&.7521&806 [804,815]\\
+A1 + fit&26.414&.3068&.7569&608 [607,615]\\\bottomrule
+\end{tabular}}
+\noindent We synchronize CUDA around individual stages and sum the stages needed by a standalone procedure. A1 includes three high-resolution CM calls, one low-resolution DRUNet call and the correction. Fitting is offline. The timed fitted path adds measurement statistics, projection, coefficient evaluation and final construction. In the experiment, intermediate results are shared across variants to avoid redundant inference.
+
+\lead{Order effects} The order of the CM4IR and A1 trajectories alternates by image index and noise level. The A1 median is 605.9 ms when its trajectory is first and 606.5 ms when it follows CM4IR. The corresponding CM4IR medians are 804.2 and 804.3 ms, respectively, in those same groups. The denoiser precedes both trajectories. This check does not eliminate thermal effects, clock variation or different implementations of the two paths.
+
+\lead{Interpretation} The A1 median is about 25\% lower than that of the four-call reference on this machine. The reference also transfers its output to the CPU and the evaluation wrapper returns it to the GPU. Our measurements exclude file input, model loading and metric calculation. They are unsuitable as end-to-end application latencies.
+
+DPIR uses four full-resolution denoising calls yet is substantially faster. A1 gains 0.388 dB over this adaptation and reduces LPIPS by 0.0517. This compares particular operating points. We have no evidence that A1 dominates a longer DPIR schedule or a system optimized for equal wall-clock time.
+\pg
+% 24
+\section{A Separate Check on Faces}
+The LSUN results leave open how strongly comparisons depend on the reference algorithm. We therefore added a post hoc check using the published PnP-CM configuration for noisy bicubic super-resolution on CelebA-HQ~\cite{pnp,face}. We use the 32 face images previously evaluated with A1, disjoint from the 32 used in the measurement intervention. Only the first draw at $\sigma=0.050$ is used. No new images were selected using outcomes.
+
+\Tab{face}{Earlier face panel with an added PnP-CM comparison. All methods use the same low-resolution observations. CM4IR here uses zero offsets. There is no Cat or Bedroom schedule substitution presented as an official face result.}{
+\begin{tabular}{lrrr}
+\toprule
+Method&PSNR (dB)&LPIPS&SSIM\\\midrule
+CM4IR, zero offsets&27.946&.28495&.75963\\
+DPIR, four iterations&28.212&.34012&\bt{.79370}\\
+PnP-CM, four calls&27.373&\bt{.28396}&.73422\\
+A1&\bt{28.654}&.28480&.78868\\\bottomrule
+\end{tabular}}
+\noindent The consistency-based methods use a common face checkpoint. PnP-CM starts from zero with $i_N=150$, $\gamma=0.2$, offsets $(0.30,0.05,0.20,0.20)$, momentum parameter $0.2$ and four softplus penalties from a grid between $-4$ and $4$. We run the released natural-image linear solver using the local sensor and shared slot fields. A1 keeps the three-slot schedule and $b=0.65$. We transfer the fixed procedure only. The LSUN calibration explicitly uses the category and has no face setting.
+
+\lead{Different metrics give different rankings} A1 gains 1.281 dB over PnP-CM $[1.189,1.376]$, with higher PSNR on all 32 images. Its LPIPS difference is $+0.00085$ $[-0.00582,0.00741]$, with lower scores on 14 images. DPIR has the highest SSIM. The larger face difference does not enter the LSUN effect.
+
+This is a limited transfer check against an additional solver. The sample is small, the comparison was added after the LSUN design, and the domain prior changes. It cannot determine whether the LSUN findings generalize to unconstrained photographs or other forward operators.
+\pg
+% 25
+\section{Inspecting Failure Cases}
+\Fig{failure}{PSNR and LPIPS for Cat 118 and Bedroom 278. These had the most negative A1 minus CM4IR PSNR change within the saved high-noise examples for each domain.}
+\Tab{sample}{Per-image changes relative to CM4IR for the cases in Fig.~\ref{fig:failure}. Positive PSNR and negative LPIPS favor the indicated procedure.}{
+\begin{tabular}{lrrr}
+\toprule
+Case&Procedure&$\ps$ (dB)&$\lp$\\\midrule
+Cat 118&A1&$-.229$&$-.0282$\\
+Cat 118&A1 + fit&$-.236$&$-.0277$\\
+Bedroom 278&A1&$-.478$&$+.0142$\\
+Bedroom 278&A1 + fit&$-.262$&$-.0009$\\\bottomrule
+\end{tabular}}
+\noindent In Cat 118 the reference contains many small dark marks and a narrow animal silhouette. A1 loses about 0.23 dB despite a substantial reduction in LPIPS. The fitted scalar makes almost no difference. A spatially uniform rescaling can adjust the strength of a predicted line but cannot relocate it.
+
+In Bedroom 278 the window and table are prominent even in the measurement. The bed covering and objects by the wall are less identifiable. A1 loses on both metrics. Calibration recovers 0.216 dB relative to A1 and slightly improves LPIPS over CM4IR. Its remaining PSNR gap is 0.262 dB.
+
+\lead{Selection} The evaluation saved images for the first eight additional positions in each domain and every twenty-second position from zero. This gives 17 distinct images per domain and 68 image-level observations across both noise scales. We chose illustrations after scoring. The introduction uses the median PSNR contrast within each low-noise visual subset. Figure~\ref{fig:failure} uses the lower extreme in each high-noise subset. The full numerical analysis includes all images. Its worst case can lie outside the visual subset.
+\pg
+% 26
+\section{Discussion}
+\subsection{What Explains the Improvement?}
+The measurement intervention locates a path through which previously seen noise can interact with the current reading. Breaking that dependence is costly for the tested CM4IR trajectory. Removing the measured history while redesigning the input, however, gives a different result from substituting an independent reading into an otherwise unchanged solver. In A1, the measured coordinates follow an explicit mixture. The measured error falls in each LSUN cell, even where the total error rises.
+
+The error decomposition gives a second lesson. A rise of 0.067 dB on the additional sample accompanies a reduction of just $3.7\times10^{-6}$ in average MSE. The measured reduction is much larger, but the unmeasured component moves in the opposite direction. The fitted scalar recovers part of that loss. Its useful information appears concentrated in the strength of detail already predicted. This supports studying the magnitude and the spatial accuracy of a prediction separately.
+\subsection{Limits of the Evidence}
+The image panels share a benchmark source and may share characteristics with model training. Noise is synthetic, independent across sensor entries and known at inference. Our decomposition assumes a correct operator. A mismatched camera pipeline could move structure between the two components. We evaluated one primary draw per image, with no distribution over checkpoints. The fitted regression is specific to two domains and two noise levels.
+
+The mechanism has closer precedents than a broad claim of a new projection principle would suggest. A favorable comparison with a shortened control is insufficient to establish superiority to contemporary solvers at matched compute. A strong next test would freeze the feature-reduced predictor before a new sensor study, include independently implemented modern controls at several time budgets, and report performance with an estimated operator.
+\section{Conclusion}
+A four-call restoration method can improve mean PSNR and perceptual distance while losing accuracy in the very directions erased by downsampling. We identified this behavior on two full LSUN sets, tested its dependence on feedback, and used a scalar risk model to recover some of the missing accuracy. The gain over a strong calibrated comparator is small and changes sign for noisy bedrooms. Reporting these component errors alongside image scores makes the mechanism and its limits visible.
+

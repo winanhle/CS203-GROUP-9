@@ -1,0 +1,66 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,lmodern,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{sea}{HTML}{006563}
+\definecolor{rust}{HTML}{9B431D}
+\definecolor{light}{HTML}{EAF3F2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={When reusing a noisy measurement helps},pdfauthor={SC203 Group 9}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\topic}{}
+\newcommand{\next}[2]{\clearpage\renewcommand{\topic}{#1}{\color{ink}\Large\bfseries #2\par}\vspace{1mm}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries #1\par}\nopagebreak}
+\newcommand{\capn}[1]{{\small\color{ink}#1\par}}
+\newcommand{\note}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{8pt}\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Cin}{C_{\mathrm{in}}}
+\newcommand{\Cout}{C_{\mathrm{out}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\mse}{\mathrm{MSE}}
+\newcommand{\rms}{\mathrm{RMS}}
+\newcommand{\cm}{CM4IR}
+\newcommand{\pnp}{PnP-CM}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\textbf{PAPER B}\quad IMAGE RESTORATION}
+\fancyhead[R]{\small\sffamily\color{ink}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}SC203 \enspace / \enspace GROUP 9 \qquad 29 DEC 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}RESEARCH MANUSCRIPT \quad \textbf{\thepage}}
+\setlength{\emergencystretch}{2em}
+\input{numbers}
+\begin{document}
+\raggedbottom
+\renewcommand{\topic}{MEASUREMENT REUSE}
+{\color{ink}\fontsize{23}{26}\selectfont\bfseries When reusing a noisy measurement helps\par}
+{\large\sffamily\color{sea}A paired test of error propagation in four-step image restoration\par}
+{\sffamily\small SC203 Group 9 \quad University of Science, VNU-HCM \quad Working manuscript\par}
+\vspace{2pt}
+\textbf{Abstract.}
+A four-step image restorer typically reads the same noisy measurement repeatedly. What changes if the last update receives an equally noisy independent view? We cross two histories with two final measurements, fixing the image, noise marginals, internal draws and weights. Before the last network call, the mean squared error contrast is exactly a cross term between two paths. Under unit backprojection in CM4IR, only the measured component of inherited feedback contributes to this term. On 32 previously unused CelebA-HQ images with simulated bicubic $4\times$ downsampling, reuse changed PSNR by \mainD{} dB in CM4IR and \pnpD{} dB in PnP-CM. Exchanging that feedback component between histories reversed the CM4IR contrast to \flipD{} dB. The input law had a quantitative limit. Across six further development images, a linear interpolation in noise correlation missed the CM4IR output midpoint by 20.4\% of the endpoint gap.
+
+\subt{1 \quad A final read with two possible histories}
+Suppose a super-resolution solver sees a second exposure of a static scene. Should we simply substitute that exposure at the last update? The second exposure carries independent information, but the existing state already depends on the first exposure. A solver that has learned or been designed to cancel some of the original error could lose that cancellation. We study this substitution without retraining or fusing observations.
+\begin{center}
+\includegraphics[width=.98\linewidth]{design.pdf}
+\end{center}
+\capn{\textbf{Figure 1.} Each cell is decoded once with the indicated prefix and final read. The diagonal reuses the measurement. The off-diagonal crosses it. Each comparison uses both readings once in each role.}
+
+Our earlier development experiment changed a single use of the observation. With PnP-CM on bicubic inputs the largest tested perturbation at call four moved the network input less than even the smallest at call two. Such a comparison confounds update strength with propagation. Here we first intervene on statistical dependence, then equalize two input displacements and finally reassign only one part of the stored feedback.
+
+\subt{What the experiment identifies}
+We ask three distinct questions. Is there a reuse effect after balancing both readings? Does a measured path in the solver state account for its direction? Does a quantitative law for the input to the final network remain accurate at its output? The first requires two independent draws. The second admits an exact intervention in a projected update. The third can fail even when the sign is stable.
+
+\note{\textbf{Scope.} The crossed update deliberately alters the relation between a solver and its observation. A benefit from keeping the original read does not imply that an extra exposure is harmful when used for fusion.}
+
+\input{theory}
+\input{study}
+\input{results}
+\input{discussion}
+\input{target}
+\end{document}

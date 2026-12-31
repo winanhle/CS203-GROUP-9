@@ -1,0 +1,5 @@
+# Implementation correction 01 · after release, before any retained scores
+
+The initial implementation in source/confirm.py moved each measured feedback to the midpoint by using half a difference. The locked sign-inversion invariant stopped execution on the first SR CM case. The 32 selected images had been screened and the first image had been processed, but no case record had been written, no risk or quality value from it printed or inspected, and no endpoint was changed. The failed attempt used 20 additional calls outside the scored panel. All originally frozen files and release flags are retained in place.
+
+To exchange two values p and q, subtract p−q from the first and add it to the second. source/run_confirm.py substitutes this full difference only in the exchange function. It checks the two-coordinate identity, freezes its own digest and the original selection token, then uses the existing scanner, unchanged test cases, original assertions, analysis and decision rules. Run this entry point for the scored test. Treat the test as internally locked with this disclosed implementation correction, not as an external preregistration.

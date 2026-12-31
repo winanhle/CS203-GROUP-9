@@ -1,0 +1,24 @@
+\next{APPENDIX \enspace / \enspace TARGET SENSITIVITY}{B \quad How much does the unknown target matter?}
+The input sign in (1) agreed with the measured output sign in 144 of 144 development crossings and 252 of 252 confirmation crossings. These are dependent probes on 9 and 32 images. A rule that knows the sign for each setting would also do well. Agreement alone provides little evidence for predicting differences among images.
+
+\subt{An exact range for an arbitrary decoder}
+Consider the following post hoc question. Hold all four reconstructions fixed and vary the reference image used for scoring. Let $\bar z$ denote the mean reconstruction. The first term in (2) can be computed from the four outputs alone:
+\[
+ O=4\ip{h'}{b'}=\tfrac14\left(\norm{z_{aa}-z_{bb}}^2-\norm{z_{ab}-z_{ba}}^2\right).
+\]
+\textbf{Proposition 4.} Over all references $x$ in an unrestricted RMS ball $\norm{x-\bar z}\le r$, the exact range of the MSE contrast is
+\[
+ \left[O-4r\norm{w'},\ O+4r\norm{w'}\right].
+\]
+For $w'\ne0$ and $O\ne0$, the sign is strictly invariant throughout the ball precisely when $r<r_*:=|O|/(4\norm{w'})$. For $w'=0$ the contrast is constant.
+
+\textit{Proof.} The signed differences $h',b',w'$ cancel the common reference. By (2) only $4\ip{\bar z-x}{w'}$ varies. Cauchy--Schwarz gives the endpoints and the references $\bar z\pm r w'/\norm{w'}$ attain them when $w'\ne0$. Intermediate values follow by linearity. $\square$
+
+\subt{The observed sign can be stable even when the range crosses zero}
+We evaluated the bound using $r_0=\norm{\bar z-x_*}$, an \emph{oracle} radius. Although $O$ agreed in sign with $\Cout$ in every recorded crossing, the worst-case test had a different outcome for the two consistency solvers.
+\input{target_table}
+\capn{\textbf{Table 8.} Post hoc analysis on the confirmation data. Reinforced counts pairs where both terms in (2) have the same sign. Pairs counts $r_0<r_*$. Images requires the inequality for every draw of that image in this setting. Medians are over draws.}
+
+In ordinary SR the small PnP-CM effect retained its sign for every reference in each ball. For CM4IR, the true center error reinforced the odd term in every pair, yet its length alone never guaranteed this. A large effect need not be easier to certify.
+
+The ball allows references outside the intensity range and the measurement model. Failure of the bound does not imply a physically possible sign reversal. Computing $O$ still requires the crossed reconstructions. Neither the oracle radius nor these four outputs are available to an ordinary single-measurement solver.

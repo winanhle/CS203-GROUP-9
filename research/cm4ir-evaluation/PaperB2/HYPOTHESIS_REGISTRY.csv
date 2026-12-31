@@ -1,0 +1,18 @@
+id,stage,prior_record,question,criterion,observed,decision
+D1,development,DEVELOPMENT.md,SR input and decoded MSE signs CM vs PnP vs DPIR,negative positive positive,both stages agree,supported
+D2,development,DEVELOPMENT.md,Matched SR probe signs CM vs PnP vs DPIR,negative positive positive,all three agree,supported
+D3,development,DEVELOPMENT.md,Input predicts output sign,descriptive only,144 of 144 dependent crossings,descriptive
+C1,confirmation,CONFIRMATION.md,CM4IR SR reuse,lower 95% Delta above 0.10 dB and upper C below 0,2.813 dB and -1616.8 micro MSE,supported
+C2a,confirmation,CONFIRMATION.md,Exchange PSNR,adjusted upper below -0.10 dB,-2.778,supported
+C2b,confirmation,CONFIRMATION.md,Exchange MSE,adjusted lower positive,1628.1 micro MSE,supported
+C3a,confirmation,CONFIRMATION.md,CM4IR matched SR,adjusted upper negative,-134.1 micro MSE,supported
+C3b,confirmation,CONFIRMATION.md,PnP-CM matched SR,adjusted lower positive,614.7 micro MSE,supported
+C4a,confirmation,CONFIRMATION.md,PnP-CM SR,adjusted lower positive,11.5 micro MSE,supported
+C4b,confirmation,CONFIRMATION.md,DPIR-4 SR,adjusted lower positive,83.7 micro MSE,supported
+C5,confirmation,CONFIRMATION.md,CM4IR blur,adjusted upper negative,-1717.0 micro MSE,supported
+R1,stress,ROTATION.md,Input chord,absolute error below 1e-6 MSE,maximum below 6e-11,passed
+R2a,stress,ROTATION.md,CM4IR output chord,relative error at most 10%,20.42% and 6 of 6 individual misses,failed
+R2b,stress,ROTATION.md,PnP-CM output chord,relative error at most 10%,0.019% and 0 of 6 individual misses,passed
+R3,stress,ROTATION.md,Scalar variation and mute control,opposite mean solver signs at each setting and mute ratio below 20%,directions retained and mute ratio 1.06%,descriptive support
+X1,post hoc,none,CM4IR gain extrapolation,arithmetic check only,maximum absolute input error below 9e-11 and decoded discrepancy 30 to 175 micro MSE,exploratory
+X2,post hoc,none,Exact ball condition on native SR,oracle radius below sign threshold,CM 0 of 36 and PnP-CM 36 of 36,exploratory

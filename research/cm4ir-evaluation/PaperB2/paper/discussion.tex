@@ -1,0 +1,52 @@
+\next{INTERPRETATION}{9 \quad What the evidence supports}
+\subt{Position relative to earlier work}
+Consistency models [4] provide a learned prior across noise levels. CM4IR [1] motivates its signed noise estimate using a marginal argument. We test its joint dependence with the next read. PnP-CM [2] carries extrapolated primal and dual variables, both crucial to the matched probe. DPIR [3] provides a proximal comparison with a discriminative denoiser.
+
+Iteratively preconditioned guidance [5] studies bias and variance in data updates. FIRE [6] investigates the color of effective noise and repeated estimation. TriPS [7] studies how guidance and stochasticity interact over time. These motivate controls on step size, spectrum and timing. Covariance analysis has strong precedents in message passing [8] and Gaussian identities [9].
+
+DDRM [11] and DDNM [12] use singular or null coordinates. Here a projector defines an exchange with an exact input effect. Its output effect tests how the decoder mixes measured and null directions. Our targeted search cannot establish priority over all work on repeated measurements.
+
+\subt{A connection to prediction error}
+For $L_{ij}=\norm{\widehat\mu(y_i)-y_j}^2$ on $n$-vectors, the algebra of (1) recovers the classical squared-error optimism identity [13].
+\[
+ -\E\mathcal C(L)=\frac{2}{n}\sum_{k=1}^n
+ \operatorname{Cov}\!\left(\widehat\mu_k(y),y_k\right).
+\]
+Coupled bootstrap methods [14] construct auxiliary noisy vectors for risk estimation. In our test both reading roles enter the reconstruction, with a fixed clean image used for scoring. The sign depends on the implemented history and lift. We change the dependence across reads of the same scene. Spatial correlation within a single exposure, as studied in CARD [15], is a separate axis for testing the mechanism.
+
+\subt{Limits of interpretation}
+The exchange, equal-displacement control and replication on unseen test images support a specific mechanism. PnP-CM illustrates why the choice of intervention matters. Its ordinary SR contrast is small even though deliberately equalized perturbations give a large contrast.
+
+An independent final reading changes the joint distribution that a solver normally sees. The paired intervention measures sensitivity to that change. It does not say how the solver would perform if it jointly processed two registered exposures. The measurement law is simulated. Blur is a single nearly box-shaped kernel. All trajectories use four neural calls, and the independent sample consists solely of face images. File and perceptual-hash screening cannot establish identity independence or exclude overlap with pretraining. Variation in conditioning and prior choice still limits causal comparisons across solvers.
+
+\subt{Conclusion}
+At unit projection, the measured part of inherited CM4IR feedback accounts for the entire pre-decoder reuse contrast. Exchanging that part also reverses the observed output preference under the tested settings. Both proximal methods show a different sign. The correlation stress test establishes a limit to this explanation. The input formula cannot by itself choose a dose or predict its benefit after decoding. A stronger external test would vary checkpoint, physical sensor model and call count while holding the crossover definition fixed.
+
+\next{APPENDIX \enspace / \enspace INFERENCE}{A \quad Validation, reproducibility and sources}
+\input{adjust}
+\capn{\textbf{Table 7.} Secondary decisions on 32 images. The reported percentile limits use tails of $0.025/7$ each. Exchange required $\Delta_{\rm dB}<-0.10$ and positive $\Cout$. For other tests the threshold was zero in the prespecified direction. $C$ is in $10^{-6}$ MSE. These finite bootstrap intervals have approximate coverage.}
+
+\subt{Integrity and correction record}
+Spatial and adjoint checks passed. Relative forward errors were below $2.21\times10^{-5}$ (SR) and $6.67\times10^{-7}$ (blur). Six development replays matched exactly. Calls used one image, half-precision CM convolutions and full-precision DPIR. Input exchange residuals stayed below $9.34\times10^{-8}$ MSE.
+
+The initial code moved feedbacks to their midpoint. The sign check stopped case one after image release, before any scores were saved or inspected. We logged the correction to a full difference and preserved the code, lock, sample and thresholds. The protocol was internal, without external registration.
+
+Development, confirmation and stress tests used 1,176, 2,016 and 312 neural evaluations. Recorded time was \minutes{} minutes on a laptop RTX 4050, excluding setup, prior tuning and 20 halted-run calls. The package includes losses, image IDs, seeds, hashes, decisions and CPU reanalysis. Images and weights remain with their providers.
+
+\subt{References}
+{\fontsize{8.9}{10.4}\selectfont\setlength{\parskip}{1.6pt}
+[1] T. Garber and T. Tirer. Zero-Shot Image Restoration Using Few-Step Guidance of Consistency Models (and Beyond). CVPR, 2025. \arx{2412.20596}.\par
+[2] M. Gülle, J. Yun, Y. U. Alçalar and M. Akçakaya. PnP-CM: Consistency Models as Plug-and-Play Priors for Inverse Problems. CVPR, 2026. \arx{2509.22736}.\par
+[3] K. Zhang et al. Plug-and-Play Image Restoration with Deep Denoiser Prior. \arx{2008.13751}.\par
+[4] Y. Song et al. Consistency Models. ICML, 2023. \arx{2303.01469}.\par
+[5] T. Garber and T. Tirer. Image Restoration by Denoising Diffusion Models with Iteratively Preconditioned Guidance. \arx{2312.16519}.\par
+[6] M. C. Bendel et al. Solving Inverse Problems using Diffusion with Iterative Colored Renoising. \arx{2501.17468}.\par
+[7] J. Bang et al. Triadic Dynamics Aware Diffusion Posterior Sampling for Inverse Problems: Optimizing Guidance and Stochasticity Schedules. ICML, 2026. \arx{2605.26470}.\par
+[8] C. A. Metzler et al. Learned D-AMP: Principled Neural Network based Compressive Image Recovery. \arx{1704.06625}.\par
+[9] F. Voigtlaender. A general version of Price's theorem. \arx{1710.03576}.\par
+[10] R. Zhang et al. The Unreasonable Effectiveness of Deep Features as a Perceptual Metric. \arx{1801.03924}.\par
+[11] B. Kawar et al. Denoising Diffusion Restoration Models. \arx{2201.11793}.\par
+[12] Y. Wang, J. Yu and J. Zhang. Zero-Shot Image Restoration Using Denoising Diffusion Null-Space Model. \arx{2212.00490}.\par
+[13] B. Efron. The Estimation of Prediction Error: Covariance Penalties and Cross-Validation. \href{https://doi.org/10.1198/016214504000000692}{JASA, 2004}.\par
+[14] N. L. Oliveira, J. Lei and R. J. Tibshirani. Unbiased Risk Estimation in the Normal Means Problem via Coupled Bootstrap Techniques. \arx{2111.09447}.\par
+[15] N. Nezakati et al. CARD: Correlation Aware Restoration with Diffusion. CVPR, 2026. \arx{2512.05268}.\par}

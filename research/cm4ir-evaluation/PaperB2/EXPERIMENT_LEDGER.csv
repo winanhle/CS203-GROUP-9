@@ -1,0 +1,10 @@
+stage,source,images,repeated_image_pairs,case_files,retained_neural_calls,extra_calls,scored_seconds,notes
+history,reuse/history.json,,,,0,0,,read only
+stage1,reuse/selection.json,9,3,,0,0,,3024 interventions reused as background without rerunning or retuning
+development,records/dev_lock.json,9,3,72,1176,0,236.729774,144 crossings including matched probes and 24 extra reference calls within 1176
+halted,records/amendment.json,1,0,0,0,20,,implementation correction before first retained score on same confirmation cohort
+confirmation,records/confirm_lock.json,32,4,144,2016,0,390.623281,252 dependent crossings with repeats averaged per image
+stress,records/rotation_lock.json,6,0,12,312,0,84.071413,six separate development images at sigma 0.025
+analysis,analysis/independent_check.json,,,,0,0,,standard library reanalysis
+sensitivity,analysis/target_summary.json,,,,0,0,,post hoc from saved scalar products
+total,new scored cases,47,7,228,3504,20,711.424468,32 confirmation images only and no pooling across splits
